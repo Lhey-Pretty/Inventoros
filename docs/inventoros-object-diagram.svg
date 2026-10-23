@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1300" viewBox="0 0 1800 1300" role="img" aria-labelledby="title desc">
+  <title id="title">Inventoros Object Diagram</title>
+  <desc id="desc">A concrete Inventoros runtime snapshot showing organization, user, product, order, inventory, notification, and webhook objects.</desc>
+  <defs>
+    <style>
+      .title { font: 700 32px Arial, sans-serif; fill: #222; }
+      .subtitle { font: italic 17px Arial, sans-serif; fill: #333; }
+      .object { fill: #fff; stroke: #222; stroke-width: 2; }
+      .name { font: 700 17px Arial, sans-serif; fill: #222; }
+      .type { font: 400 15px Arial, sans-serif; fill: #222; }
+      .attr { font: 400 14px Arial, sans-serif; fill: #222; }
+      .link { fill: none; stroke: #555; stroke-width: 2; }
+      .label { font: 400 13px Arial, sans-serif; fill: #222; }
+      .note { font: italic 14px Arial, sans-serif; fill: #555; }
+    </style>
+  </defs>
+  <rect width="1800" height="1300" fill="#fff"/>
+  <text class="title" x="70" y="55">Object Diagram</text>
+  <text class="subtitle" x="70" y="86">A concrete Inventoros snapshot at the time an order is created and stock is allocated.</text>
+  <text class="subtitle" x="70" y="112">Object notation: instanceName : ClassName. Values below correspond to actual application models and database fields.</text>
+
+  <g>
+    <rect x="70" y="160" width="260" height="150" class="object"/>
+    <text x="200" y="188" text-anchor="middle" class="name">acme : Organization</text><line x1="70" y1="202" x2="330" y2="202" stroke="#222"/>
+    <text x="88" y="228" class="attr">id = 1</text><text x="88" y="250" class="attr">name = "Acme Retail"</text><text x="88" y="272" class="attr">currency = "PHP"</text><text x="88" y="294" class="attr">timezone = "Asia/Manila"</text>
+  </g>
+  <g>
+    <rect x="420" y="160" width="260" height="150" class="object"/>
+    <text x="550" y="188" text-anchor="middle" class="name">admin : User</text><line x1="420" y1="202" x2="680" y2="202" stroke="#222"/>
+    <text x="438" y="228" class="attr">id = 7</text><text x="438" y="250" class="attr">organization_id = 1</text><text x="438" y="272" class="attr">name = "Ana Cruz"</text><text x="438" y="294" class="attr">email = "ana@acme.test"</text>
+  </g>
+  <g>
+    <rect x="770" y="160" width="280" height="150" class="object"/>
+    <text x="910" y="188" text-anchor="middle" class="name">scanner : Product</text><line x1="770" y1="202" x2="1050" y2="202" stroke="#222"/>
+    <text x="788" y="228" class="attr">id = 101</text><text x="788" y="250" class="attr">sku = "SCAN-001"</text><text x="788" y="272" class="attr">name = "Barcode Scanner"</text><text x="788" y="294" class="attr">stock = 48</text>
+  </g>
+  <g>
+    <rect x="1140" y="160" width="280" height="150" class="object"/>
+    <text x="1280" y="188" text-anchor="middle" class="name">wireless : ProductVariant</text><line x1="1140" y1="202" x2="1420" y2="202" stroke="#222"/>
+    <text x="1158" y="228" class="attr">id = 501</text><text x="1158" y="250" class="attr">product_id = 101</text><text x="1158" y="272" class="attr">sku = "SCAN-001-W"</text><text x="1158" y="294" class="attr">price = 799.00</text>
+  </g>
+  <g>
+    <rect x="1510" y="160" width="220" height="150" class="object"/>
+    <text x="1620" y="188" text-anchor="middle" class="name">main : Warehouse</text><line x1="1510" y1="202" x2="1730" y2="202" stroke="#222"/>
+    <text x="1528" y="228" class="attr">id = 3</text><text x="1528" y="250" class="attr">code = "MAIN"</text><text x="1528" y="272" class="attr">active = true</text><text x="1528" y="294" class="attr">city = "Manila"</text>
+  </g>
+
+  <g>
+    <rect x="70" y="470" width="260" height="150" class="object"/>
+    <text x="200" y="498" text-anchor="middle" class="name">maria : Customer</text><line x1="70" y1="512" x2="330" y2="512" stroke="#222"/>
+    <text x="88" y="538" class="attr">id = 42</text><text x="88" y="560" class="attr">organization_id = 1</text><text x="88" y="582" class="attr">name = "Maria Santos"</text><text x="88" y="604" class="attr">email = "maria@test.com"</text>
+  </g>
+  <g>
+    <rect x="420" y="470" width="300" height="150" class="object"/>
+    <text x="570" y="498" text-anchor="middle" class="name">order01 : Order</text><line x1="420" y1="512" x2="720" y2="512" stroke="#222"/>
+    <text x="438" y="538" class="attr">id = 9001</text><text x="438" y="560" class="attr">order_number = "ORD-0001"</text><text x="438" y="582" class="attr">status = "processing"</text><text x="438" y="604" class="attr">total = 1598.00</text>
+  </g>
+  <g>
+    <rect x="800" y="470" width="290" height="150" class="object"/>
+    <text x="945" y="498" text-anchor="middle" class="name">line01 : OrderItem</text><line x1="800" y1="512" x2="1090" y2="512" stroke="#222"/>
+    <text x="818" y="538" class="attr">id = 12001</text><text x="818" y="560" class="attr">order_id = 9001</text><text x="818" y="582" class="attr">product_id = 101</text><text x="818" y="604" class="attr">quantity = 2</text>
+  </g>
+  <g>
+    <rect x="1170" y="470" width="300" height="150" class="object"/>
+    <text x="1320" y="498" text-anchor="middle" class="name">stock01 : ProductLocationStock</text><line x1="1170" y1="512" x2="1470" y2="512" stroke="#222"/>
+    <text x="1188" y="538" class="attr">product_id = 101</text><text x="1188" y="560" class="attr">location_id = 31</text><text x="1188" y="582" class="attr">quantity = 46</text><text x="1188" y="604" class="attr">reserved_quantity = 2</text>
+  </g>
+
+  <g>
+    <rect x="250" y="800" width="300" height="150" class="object"/>
+    <text x="400" y="828" text-anchor="middle" class="name">notice01 : Notification</text><line x1="250" y1="842" x2="550" y2="842" stroke="#222"/>
+    <text x="268" y="868" class="attr">type = "order_created"</text><text x="268" y="890" class="attr">user_id = 7</text><text x="268" y="912" class="attr">priority = "normal"</text><text x="268" y="934" class="attr">read_at = null</text>
+  </g>
+  <g>
+    <rect x="700" y="800" width="300" height="150" class="object"/>
+    <text x="850" y="828" text-anchor="middle" class="name">ordersHook : Webhook</text><line x1="700" y1="842" x2="1000" y2="842" stroke="#222"/>
+    <text x="718" y="868" class="attr">event = "order.created"</text><text x="718" y="890" class="attr">active = true</text><text x="718" y="912" class="attr">url = "https://erp.test/hook"</text><text x="718" y="934" class="attr">organization_id = 1</text>
+  </g>
+  <g>
+    <rect x="1150" y="800" width="300" height="150" class="object"/>
+    <text x="1300" y="828" text-anchor="middle" class="name">delivery01 : WebhookDelivery</text><line x1="1150" y1="842" x2="1450" y2="842" stroke="#222"/>
+    <text x="1168" y="868" class="attr">webhook_id = 12</text><text x="1168" y="890" class="attr">event = "order.created"</text><text x="1168" y="912" class="attr">status = "pending"</text><text x="1168" y="934" class="attr">attempts = 0</text>
+  </g>
+
+  <path class="link" d="M330 235 L420 235"/><text class="label" x="345" y="225">has users</text>
+  <path class="link" d="M680 235 L770 235"/><text class="label" x="695" y="225">manages</text>
+  <path class="link" d="M1050 235 L1140 235"/><text class="label" x="1060" y="225">has variant</text>
+  <path class="link" d="M1510 285 L1470 470"/><text class="label" x="1475" y="385">stores</text>
+  <path class="link" d="M330 535 L420 535"/><text class="label" x="340" y="525">places</text>
+  <path class="link" d="M720 535 L800 535"/><text class="label" x="735" y="525">contains</text>
+  <path class="link" d="M1090 575 L1170 575"/><text class="label" x="1095" y="565">allocates stock</text>
+  <path class="link" d="M550 840 L700 840"/><text class="label" x="570" y="830">post-create event</text>
+  <path class="link" d="M1000 875 L1150 875"/><text class="label" x="1015" y="865">queues delivery</text>
+  <path class="link" d="M550 900 L700 900"/><text class="label" x="560" y="920">notifies user</text>
+  <path class="link" d="M570 620 L400 800"/><text class="label" x="425" y="710">creates notification</text>
+  <path class="link" d="M570 620 L850 800"/><text class="label" x="700" y="700">dispatches webhook</text>
+
+  <text class="note" x="70" y="1040">Snapshot assumptions: one organization, one authenticated admin, one customer order, two units of a product variant,</text>
+  <text class="note" x="70" y="1064">stock reduced from 48 to 46, an in-app notification created, and a pending webhook delivery queued.</text>
+  <text class="note" x="70" y="1110">This is an object snapshot, not a class diagram: instance names are underlined conceptually as object identifiers.</text>
+</svg>

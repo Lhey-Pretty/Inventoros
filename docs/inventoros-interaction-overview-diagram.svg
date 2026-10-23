@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1400" viewBox="0 0 1900 1400" role="img" aria-labelledby="title desc">
+  <title id="title">Inventoros Full-System Interaction Overview Diagram</title>
+  <desc id="desc">UML interaction overview diagram covering the major Inventoros system workflows.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#555"/>
+    </marker>
+    <style>
+      .title { font: 700 32px Arial, sans-serif; fill: #222; }
+      .subtitle { font: italic 17px Arial, sans-serif; fill: #444; }
+      .frame { fill: #fff; stroke: #555; stroke-width: 2.5; }
+      .node { fill: #fffef0; stroke: #555; stroke-width: 2; }
+      .decision { fill: #fff; stroke: #555; stroke-width: 2; }
+      .line { fill: none; stroke: #555; stroke-width: 2; marker-end: url(#arrow); }
+      .text { font: 400 16px Arial, sans-serif; fill: #222; }
+      .name { font: 700 17px Arial, sans-serif; fill: #222; }
+      .small { font: 400 14px Arial, sans-serif; fill: #444; }
+      .ref { font: 400 13px Arial, sans-serif; fill: #555; }
+      .note { font: italic 14px Arial, sans-serif; fill: #555; }
+      .lane { stroke: #ddd; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    </style>
+  </defs>
+  <rect width="1900" height="1400" fill="#fff"/>
+  <text class="title" x="60" y="55">Full-System Interaction Overview Diagram</text>
+  <text class="subtitle" x="60" y="85">Shows the major interaction flows of the Inventoros inventory and warehouse management system.</text>
+  <text class="subtitle" x="60" y="110">Each «ref» node represents a detailed interaction or activity handled by the application.</text>
+
+  <rect class="frame" x="260" y="145" width="1380" height="1120"/>
+  <rect x="260" y="145" width="1380" height="48" fill="#f7f6d8" stroke="#555" stroke-width="2"/>
+  <text class="name" x="950" y="176" text-anchor="middle">sd InventorosSystemInteractions</text>
+
+  <line class="lane" x1="300" y1="320" x2="1600" y2="320"/>
+  <line class="lane" x1="300" y1="500" x2="1600" y2="500"/>
+  <line class="lane" x1="300" y1="680" x2="1600" y2="680"/>
+  <line class="lane" x1="300" y1="860" x2="1600" y2="860"/>
+  <line class="lane" x1="300" y1="1040" x2="1600" y2="1040"/>
+
+  <!-- start and authentication -->
+  <circle cx="950" cy="220" r="11" fill="#222"/>
+  <path class="line" d="M950 231 V255"/>
+  <g>
+    <path d="M820 255 h18 l12 -12 h200 v78 H820 Z" class="node"/>
+    <text class="ref" x="830" y="275">«ref»</text>
+    <text class="name" x="920" y="300" text-anchor="middle">Authenticate &amp; Authorize</text>
+    <text class="small" x="920" y="320" text-anchor="middle">login, 2FA, roles, permissions</text>
+  </g>
+  <path class="line" d="M920 333 V365"/>
+  <path class="line" d="M980 333 V365"/>
+  <text class="small" x="935" y="355">authorized</text>
+
+  <!-- parallel major interactions -->
+  <g>
+    <path d="M315 365 h18 l12 -12 h220 v92 H315 Z" class="node"/>
+    <text class="ref" x="325" y="385">«ref»</text>
+    <text class="name" x="425" y="413" text-anchor="middle">Manage Catalog</text>
+    <text class="small" x="425" y="435" text-anchor="middle">products, variants, categories</text>
+  </g>
+  <g>
+    <path d="M590 365 h18 l12 -12 h220 v92 H590 Z" class="node"/>
+    <text class="ref" x="600" y="385">«ref»</text>
+    <text class="name" x="700" y="413" text-anchor="middle">Manage Warehouses</text>
+    <text class="small" x="700" y="435" text-anchor="middle">locations, transfers, access</text>
+  </g>
+  <g>
+    <path d="M865 365 h18 l12 -12 h220 v92 H865 Z" class="node"/>
+    <text class="ref" x="875" y="385">«ref»</text>
+    <text class="name" x="975" y="413" text-anchor="middle">Purchase &amp; Receive</text>
+    <text class="small" x="975" y="435" text-anchor="middle">suppliers, PO, receiving</text>
+  </g>
+  <g>
+    <path d="M1140 365 h18 l12 -12 h220 v92 H1140 Z" class="node"/>
+    <text class="ref" x="1150" y="385">«ref»</text>
+    <text class="name" x="1250" y="413" text-anchor="middle">Sell &amp; Fulfill</text>
+    <text class="small" x="1250" y="435" text-anchor="middle">orders, returns, customers</text>
+  </g>
+
+  <path class="line" d="M920 365 V350 H425 V365"/>
+  <path class="line" d="M920 365 V350 H700 V365"/>
+  <path class="line" d="M980 365 V350 H975 V365"/>
+  <path class="line" d="M980 365 V350 H1250 V365"/>
+
+  <!-- inventory decision and branches -->
+  <path class="line" d="M700 457 V535"/>
+  <path class="line" d="M975 457 V535"/>
+  <path class="line" d="M1250 457 V535"/>
+  <path class="line" d="M425 457 V535"/>
+  <path class="decision" d="M950 535 l24 24 -24 24 -24 -24 Z"/>
+  <text class="small" x="990" y="565">Stock / approval valid?</text>
+  <path class="line" d="M926 559 H700 V600"/>
+  <text class="small" x="750" y="550">No: adjust or reject</text>
+  <path class="line" d="M974 559 H1200 V600"/>
+  <text class="small" x="1020" y="550">Yes: continue</text>
+
+  <g>
+    <path d="M570 600 h18 l12 -12 h220 v92 H570 Z" class="node"/>
+    <text class="ref" x="580" y="620">«ref»</text>
+    <text class="name" x="680" y="648" text-anchor="middle">Adjust / Approve</text>
+    <text class="small" x="680" y="670" text-anchor="middle">stock adjustment or order review</text>
+  </g>
+  <g>
+    <path d="M1080 600 h18 l12 -12 h220 v92 H1080 Z" class="node"/>
+    <text class="ref" x="1090" y="620">«ref»</text>
+    <text class="name" x="1190" y="648" text-anchor="middle">Reserve &amp; Process</text>
+    <text class="small" x="1190" y="670" text-anchor="middle">allocate stock and update status</text>
+  </g>
+
+  <!-- production and reporting -->
+  <g>
+    <path d="M315 765 h18 l12 -12 h240 v92 H315 Z" class="node"/>
+    <text class="ref" x="325" y="785">«ref»</text>
+    <text class="name" x="435" y="813" text-anchor="middle">Execute Production</text>
+    <text class="small" x="435" y="835" text-anchor="middle">work orders, BOM, consumption</text>
+  </g>
+  <g>
+    <path d="M620 765 h18 l12 -12 h240 v92 H620 Z" class="node"/>
+    <text class="ref" x="630" y="785">«ref»</text>
+    <text class="name" x="740" y="813" text-anchor="middle">Track Stock</text>
+    <text class="small" x="740" y="835" text-anchor="middle">batches, serials, reconciliation</text>
+  </g>
+  <g>
+    <path d="M925 765 h18 l12 -12 h240 v92 H925 Z" class="node"/>
+    <text class="ref" x="935" y="785">«ref»</text>
+    <text class="name" x="1045" y="813" text-anchor="middle">Build Reports</text>
+    <text class="small" x="1045" y="835" text-anchor="middle">filters, templates, CSV export</text>
+  </g>
+  <g>
+    <path d="M1230 765 h18 l12 -12 h240 v92 H1230 Z" class="node"/>
+    <text class="ref" x="1240" y="785">«ref»</text>
+    <text class="name" x="1350" y="813" text-anchor="middle">Notify &amp; Integrate</text>
+    <text class="small" x="1350" y="835" text-anchor="middle">queue, email, webhooks</text>
+  </g>
+  <path class="line" d="M680 692 V735 H435 V765"/>
+  <path class="line" d="M680 692 V735 H740 V765"/>
+  <path class="line" d="M1190 692 V735 H1045 V765"/>
+  <path class="line" d="M1190 692 V735 H1350 V765"/>
+
+  <!-- final persistence/integration -->
+  <g>
+    <path d="M470 945 h18 l12 -12 h230 v92 H470 Z" class="node"/>
+    <text class="ref" x="480" y="965">«ref»</text>
+    <text class="name" x="590" y="993" text-anchor="middle">Persist &amp; Audit</text>
+    <text class="small" x="590" y="1015" text-anchor="middle">database, transactions, activity logs</text>
+  </g>
+  <g>
+    <path d="M825 945 h18 l12 -12 h230 v92 H825 Z" class="node"/>
+    <text class="ref" x="835" y="965">«ref»</text>
+    <text class="name" x="945" y="993" text-anchor="middle">Queue Background Jobs</text>
+    <text class="small" x="945" y="1015" text-anchor="middle">email and webhook delivery</text>
+  </g>
+  <g>
+    <path d="M1180 945 h18 l12 -12 h230 v92 H1180 Z" class="node"/>
+    <text class="ref" x="1190" y="965">«ref»</text>
+    <text class="name" x="1300" y="993" text-anchor="middle">External Delivery</text>
+    <text class="small" x="1300" y="1015" text-anchor="middle">SMTP and subscriber APIs</text>
+  </g>
+  <path class="line" d="M435 857 V910 H590 V945"/>
+  <path class="line" d="M740 857 V910 H590 V945"/>
+  <path class="line" d="M1045 857 V910 H590 V945"/>
+  <path class="line" d="M1350 857 V910 H945 V945"/>
+  <path class="line" d="M945 1037 H1300 V945"/>
+
+  <!-- final nodes -->
+  <path class="line" d="M590 1037 V1100"/>
+  <path class="line" d="M1300 1037 V1100"/>
+  <circle cx="590" cy="1120" r="12" fill="#fff" stroke="#222" stroke-width="3"/>
+  <circle cx="590" cy="1120" r="6" fill="#222"/>
+  <circle cx="1300" cy="1120" r="12" fill="#fff" stroke="#222" stroke-width="3"/>
+  <circle cx="1300" cy="1120" r="6" fill="#222"/>
+
+  <text class="note" x="60" y="1305">Legend: «ref» is an interaction reference; diamonds are decisions; solid black circles are initial/final nodes.</text>
+  <text class="note" x="60" y="1333">Coverage: authentication/admin, catalog, warehouses, purchasing, sales, inventory, production, reports, persistence, notifications, and integrations.</text>
+</svg>

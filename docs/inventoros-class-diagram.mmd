@@ -1,0 +1,512 @@
+classDiagram
+direction LR
+
+class Model {
+  <<Laravel Eloquent>>
+}
+class Authenticatable {
+  <<Laravel Auth>>
+}
+
+class Organization {
+  +int id
+  +string name
+  +string slug
+  +users()
+  +products()
+  +scopeActive()
+}
+class User {
+  +int id
+  +int organization_id
+  +string name
+  +string email
+  +organization()
+  +roles()
+  +isAdmin()
+  +hasPermission()
+  +assignRole()
+}
+class Role {
+  +int id
+  +int organization_id
+  +string name
+  +string slug
+  +organization()
+  +users()
+}
+class PermissionSet {
+  +int id
+  +int organization_id
+  +string name
+  +json permissions
+  +organization()
+  +roles()
+  +hasPermission()
+}
+
+class Product {
+  +int id
+  +int organization_id
+  +int category_id
+  +int location_id
+  +string sku
+  +string name
+  +decimal price
+  +int stock
+  +organization()
+  +category()
+  +location()
+  +variants()
+  +batches()
+  +serials()
+  +suppliers()
+  +stockAdjustments()
+  +scopeActive()
+}
+class ProductCategory {
+  +int id
+  +int organization_id
+  +int parent_id
+  +string name
+  +organization()
+  +parent()
+  +children()
+  +products()
+}
+class ProductLocation {
+  +int id
+  +int organization_id
+  +int warehouse_id
+  +string name
+  +organization()
+  +warehouse()
+  +products()
+  +stocks()
+}
+class ProductVariant {
+  +int id
+  +int product_id
+  +string sku
+  +string name
+  +decimal price
+  +product()
+  +organization()
+}
+class ProductOption {
+  +int id
+  +int product_id
+  +string name
+  +json values
+  +product()
+}
+class ProductLocationStock {
+  +int id
+  +int product_id
+  +int product_location_id
+  +int quantity
+  +int reserved_quantity
+  +product()
+  +location()
+  +organization()
+}
+class ProductBatch {
+  +int id
+  +int product_id
+  +int warehouse_id
+  +int location_id
+  +string batch_number
+  +decimal quantity
+  +product()
+  +warehouse()
+  +location()
+  +serials()
+}
+class ProductSerial {
+  +int id
+  +int product_id
+  +int batch_id
+  +int order_item_id
+  +string serial_number
+  +string status
+  +product()
+  +batch()
+  +orderItem()
+}
+class ProductComponent {
+  +int id
+  +int parent_product_id
+  +int component_product_id
+  +decimal quantity
+  +parentProduct()
+  +componentProduct()
+}
+
+class Warehouse {
+  +int id
+  +int organization_id
+  +string name
+  +string code
+  +bool is_default
+  +organization()
+  +users()
+  +locations()
+  +hasUserAccess()
+}
+class Supplier {
+  +int id
+  +int organization_id
+  +string name
+  +string email
+  +organization()
+  +products()
+  +purchaseOrders()
+}
+class Customer {
+  +int id
+  +int organization_id
+  +string name
+  +string email
+  +organization()
+  +orders()
+  +fullBillingAddress()
+  +fullShippingAddress()
+}
+
+class Order {
+  +int id
+  +int organization_id
+  +int customer_id
+  +int warehouse_id
+  +string order_number
+  +string status
+  +organization()
+  +customer()
+  +warehouse()
+  +creator()
+  +approver()
+  +items()
+  +returnOrders()
+  +isApproved()
+  +generateOrderNumber()
+}
+class OrderItem {
+  +int id
+  +int order_id
+  +int product_id
+  +int variant_id
+  +decimal quantity
+  +decimal unit_price
+  +order()
+  +product()
+  +variant()
+  +serials()
+  +batchAllocations()
+}
+class ReturnOrder {
+  +int id
+  +int organization_id
+  +int order_id
+  +string return_number
+  +string status
+  +organization()
+  +order()
+  +customer()
+  +items()
+}
+class ReturnOrderItem {
+  +int id
+  +int return_order_id
+  +int product_id
+  +decimal quantity
+  +returnOrder()
+  +product()
+}
+
+class PurchaseOrder {
+  +int id
+  +int organization_id
+  +int supplier_id
+  +int warehouse_id
+  +string purchase_order_number
+  +string status
+  +organization()
+  +supplier()
+  +warehouse()
+  +items()
+}
+class PurchaseOrderItem {
+  +int id
+  +int purchase_order_id
+  +int product_id
+  +decimal quantity
+  +decimal received_quantity
+  +purchaseOrder()
+  +product()
+}
+
+class StockAdjustment {
+  +int id
+  +int organization_id
+  +int product_id
+  +int user_id
+  +decimal quantity
+  +string type
+  +organization()
+  +product()
+  +user()
+}
+class StockTransfer {
+  +int id
+  +int organization_id
+  +int from_location_id
+  +int to_location_id
+  +string status
+  +organization()
+  +fromLocation()
+  +toLocation()
+  +items()
+}
+class StockTransferItem {
+  +int id
+  +int stock_transfer_id
+  +int product_id
+  +decimal quantity
+  +stockTransfer()
+  +product()
+}
+class StockAudit {
+  +int id
+  +int organization_id
+  +int user_id
+  +int location_id
+  +string audit_number
+  +string status
+  +organization()
+  +user()
+  +location()
+  +items()
+}
+class StockAuditItem {
+  +int id
+  +int stock_audit_id
+  +int product_id
+  +decimal expected_quantity
+  +decimal counted_quantity
+  +decimal variance
+  +audit()
+  +product()
+  +location()
+}
+class OrderItemBatchAllocation {
+  +int id
+  +int organization_id
+  +int order_item_id
+  +int batch_id
+  +decimal quantity
+  +organization()
+  +orderItem()
+  +batch()
+}
+
+class WorkOrder {
+  +int id
+  +int organization_id
+  +int product_id
+  +int created_by
+  +int warehouse_id
+  +string work_order_number
+  +string status
+  +organization()
+  +product()
+  +creator()
+  +warehouse()
+  +items()
+}
+class WorkOrderItem {
+  +int id
+  +int work_order_id
+  +int product_id
+  +decimal quantity_required
+  +decimal quantity_consumed
+  +workOrder()
+  +product()
+}
+
+class ActivityLog {
+  +int id
+  +int organization_id
+  +int user_id
+  +string event
+  +string description
+  +organization()
+  +user()
+  +subject()
+  +log()
+}
+class Notification {
+  +int id
+  +int organization_id
+  +int user_id
+  +string type
+  +bool isRead
+  +organization()
+  +user()
+  +markAsRead()
+  +markAsUnread()
+}
+class Webhook {
+  +int id
+  +int organization_id
+  +string url
+  +json events
+  +organization()
+  +deliveries()
+}
+class WebhookDelivery {
+  +int id
+  +int webhook_id
+  +int organization_id
+  +string event
+  +string status
+  +webhook()
+  +organization()
+}
+class Setting {
+  +int id
+  +int organization_id
+  +string key
+  +string value
+  +organization()
+}
+class SystemSetting {
+  +int id
+  +string key
+  +string value
+  +bool is_public
+}
+class SavedReport {
+  +int id
+  +int organization_id
+  +int user_id
+  +string name
+  +json configuration
+  +organization()
+  +user()
+}
+class DataExport {
+  +int id
+  +int organization_id
+  +int user_id
+  +string status
+  +string file_path
+  +organization()
+  +user()
+  +isDownloadable()
+}
+class Plugin {
+  +int id
+  +string name
+  +string slug
+  +bool is_active
+}
+
+Model <|-- Organization
+Authenticatable <|-- User
+Model <|-- Role
+Model <|-- PermissionSet
+Model <|-- Product
+Model <|-- ProductCategory
+Model <|-- ProductLocation
+Model <|-- ProductVariant
+Model <|-- ProductOption
+Model <|-- ProductLocationStock
+Model <|-- ProductBatch
+Model <|-- ProductSerial
+Model <|-- ProductComponent
+Model <|-- Warehouse
+Model <|-- Supplier
+Model <|-- Customer
+Model <|-- Order
+Model <|-- OrderItem
+Model <|-- ReturnOrder
+Model <|-- ReturnOrderItem
+Model <|-- PurchaseOrder
+Model <|-- PurchaseOrderItem
+Model <|-- StockAdjustment
+Model <|-- StockTransfer
+Model <|-- StockTransferItem
+Model <|-- StockAudit
+Model <|-- StockAuditItem
+Model <|-- OrderItemBatchAllocation
+Model <|-- WorkOrder
+Model <|-- WorkOrderItem
+Model <|-- ActivityLog
+Model <|-- Notification
+Model <|-- Webhook
+Model <|-- WebhookDelivery
+Model <|-- Setting
+Model <|-- SystemSetting
+Model <|-- SavedReport
+Model <|-- DataExport
+Model <|-- Plugin
+
+Organization "1" --> "*" User : users
+Organization "1" --> "*" Product : products
+Organization "1" --> "*" Warehouse : warehouses
+Organization "1" --> "*" Customer : customers
+Organization "1" --> "*" Supplier : suppliers
+Organization "1" --> "*" Order : orders
+Organization "1" --> "*" PurchaseOrder : purchaseOrders
+Organization "1" --> "*" StockAdjustment : adjustments
+Organization "1" --> "*" WorkOrder : workOrders
+Organization "1" --> "*" ActivityLog : activityLogs
+Organization "1" --> "*" Notification : notifications
+Organization "1" --> "*" Webhook : webhooks
+Organization "1" --> "*" Setting : settings
+
+User "*" --> "*" Role : roles
+Role "*" --> "*" PermissionSet : permissionSets
+Warehouse "*" --> "*" User : users
+
+ProductCategory "1" --> "*" Product : products
+ProductCategory "1" --> "*" ProductCategory : children
+Warehouse "1" --> "*" ProductLocation : locations
+ProductLocation "1" --> "*" Product : primaryProducts
+Product "1" --> "*" ProductVariant : variants
+Product "1" --> "*" ProductOption : options
+Product "1" --> "*" ProductLocationStock : stocks
+ProductLocation "1" --> "*" ProductLocationStock : stocks
+Product "1" --> "*" ProductBatch : batches
+Product "1" --> "*" ProductSerial : serials
+Product "1" --> "*" ProductComponent : parentOrComponent
+Supplier "*" --> "*" Product : products
+
+Customer "1" --> "*" Order : orders
+Warehouse "1" --> "*" Order : fulfills
+Order "1" --> "*" OrderItem : items
+Product "1" --> "*" OrderItem : orderedProduct
+ProductVariant "1" --> "*" OrderItem : variant
+Order "1" --> "*" ReturnOrder : returns
+ReturnOrder "1" --> "*" ReturnOrderItem : items
+Product "1" --> "*" ReturnOrderItem : returnedProduct
+
+Supplier "1" --> "*" PurchaseOrder : purchaseOrders
+Warehouse "1" --> "*" PurchaseOrder : receives
+PurchaseOrder "1" --> "*" PurchaseOrderItem : items
+Product "1" --> "*" PurchaseOrderItem : purchasedProduct
+
+StockTransfer "1" --> "*" StockTransferItem : items
+Product "1" --> "*" StockTransferItem : transferredProduct
+StockAudit "1" --> "*" StockAuditItem : items
+Product "1" --> "*" StockAuditItem : countedProduct
+OrderItem "1" --> "*" OrderItemBatchAllocation : allocations
+ProductBatch "1" --> "*" OrderItemBatchAllocation : allocations
+ProductBatch "1" --> "*" ProductSerial : serials
+OrderItem "1" --> "*" ProductSerial : serials
+
+Product "1" --> "*" WorkOrder : assemblyOrders
+WorkOrder "1" --> "*" WorkOrderItem : items
+Product "1" --> "*" WorkOrderItem : consumedProduct
+Webhook "1" --> "*" WebhookDelivery : deliveries
+```

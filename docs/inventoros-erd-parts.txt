@@ -1,0 +1,9 @@
+Inventoros ERD split into five domains:
+
+1. Organization and administration
+2. Catalog and inventory
+3. Sales and purchasing
+4. Stock and production
+5. System and integrations
+
+See inventoros-erd.md for the Mermaid source and links to the SVG exports.

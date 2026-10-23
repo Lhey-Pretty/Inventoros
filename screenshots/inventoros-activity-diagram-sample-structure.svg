@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1900" viewBox="0 0 1700 1900">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+    <path d="M0,0 L10,3 L0,6 Z" fill="#222"/>
+  </marker>
+  <style>
+    .title{font:700 26px Arial,sans-serif;fill:#111}.sub{font:16px Arial,sans-serif;fill:#333}
+    .head{font:700 16px Arial,sans-serif;fill:#111}.lane{fill:#fff;stroke:#222;stroke-width:1.5}
+    .header{fill:#eef2f7;stroke:#222;stroke-width:1.5}.activity{fill:#fff;stroke:#222;stroke-width:1.7}
+    .label{font:700 15px Arial,sans-serif;fill:#111}.small{font:13px Arial,sans-serif;fill:#222}
+    .flow{stroke:#222;stroke-width:1.8;fill:none;marker-end:url(#arrow)}
+    .bus{stroke:#222;stroke-width:1.8;fill:none;marker-end:url(#arrow)}.section{font:700 14px Arial,sans-serif;fill:#222}
+  </style>
+</defs>
+<rect width="1700" height="1900" fill="#fff"/>
+<text x="850" y="34" text-anchor="middle" class="title">Activity Diagram - Inventoros Inventory &amp; Warehouse Management System</text>
+<text x="850" y="59" text-anchor="middle" class="sub">(High-Level Activity Flow / Swimlane Structure)</text>
+
+<!-- lanes -->
+<g class="header">
+  <rect x="20" y="82" width="330" height="58"/><rect x="350" y="82" width="330" height="58"/>
+  <rect x="680" y="82" width="330" height="58"/><rect x="1010" y="82" width="330" height="58"/>
+  <rect x="1340" y="82" width="340" height="58"/>
+</g>
+<g class="head" text-anchor="middle">
+  <text x="185" y="106">User / Staff</text><text x="185" y="127">(Inventory Operations)</text>
+  <text x="515" y="106">Web / API Layer</text><text x="515" y="127">(Inventoros Interface)</text>
+  <text x="845" y="106">Core Services</text><text x="845" y="127">(Business Processes)</text>
+  <text x="1175" y="106">Database / Queue</text><text x="1175" y="127">(Records and Reports)</text>
+  <text x="1510" y="106">External Services</text><text x="1510" y="127">(Customer, Supplier, Branch)</text>
+</g>
+<g class="lane">
+  <rect x="20" y="140" width="330" height="1700"/><rect x="350" y="140" width="330" height="1700"/>
+  <rect x="680" y="140" width="330" height="1700"/><rect x="1010" y="140" width="330" height="1700"/>
+  <rect x="1340" y="140" width="340" height="1700"/>
+</g>
+
+<!-- start and procurement -->
+<circle cx="185" cy="177" r="14" fill="#111"/>
+<path d="M185 191V212" class="flow"/>
+<rect x="55" y="212" width="260" height="60" rx="11" class="activity"/>
+<text x="185" y="237" text-anchor="middle" class="label">Monitor Stock Levels</text>
+<text x="185" y="257" text-anchor="middle" class="small">(reorder level reached)</text>
+<path d="M315 242H350" class="flow"/>
+<rect x="385" y="212" width="260" height="60" rx="11" class="activity"/>
+<text x="515" y="237" text-anchor="middle" class="label">Prepare Purchase Order</text>
+<text x="515" y="257" text-anchor="middle" class="small">(PO details and items)</text>
+<path d="M645 242H680" class="flow"/>
+<rect x="715" y="212" width="260" height="60" rx="11" class="activity"/>
+<text x="845" y="237" text-anchor="middle" class="label">Approve and Send PO</text>
+<text x="845" y="257" text-anchor="middle" class="small">(supplier order)</text>
+<path d="M975 242H1010" class="flow"/>
+<rect x="1045" y="212" width="260" height="60" rx="11" class="activity"/>
+<text x="1175" y="237" text-anchor="middle" class="label">Save Purchase Order</text>
+<text x="1175" y="257" text-anchor="middle" class="small">(audit record)</text>
+<path d="M1305 242H1340" class="flow"/>
+<rect x="1375" y="212" width="270" height="60" rx="11" class="activity"/>
+<text x="1510" y="237" text-anchor="middle" class="label">Supplier Delivers Products</text>
+<text x="1510" y="257" text-anchor="middle" class="small">(warehouse delivery)</text>
+
+<!-- receiving row -->
+<path d="M1510 272V310H185V332" class="bus"/>
+<path d="M185 310V332" class="flow"/>
+<rect x="55" y="332" width="260" height="60" rx="11" class="activity"/>
+<text x="185" y="357" text-anchor="middle" class="label">Inspect and Verify Delivery</text>
+<text x="185" y="377" text-anchor="middle" class="small">(against PO)</text>
+<path d="M315 362H680" class="flow"/>
+<rect x="715" y="332" width="260" height="60" rx="11" class="activity"/>
+<text x="845" y="357" text-anchor="middle" class="label">Process Receiving</text>
+<text x="845" y="377" text-anchor="middle" class="small">(accepted products)</text>
+<path d="M975 362H1010" class="flow"/>
+<rect x="1045" y="332" width="260" height="60" rx="11" class="activity"/>
+<text x="1175" y="357" text-anchor="middle" class="label">Update Inventory</text>
+<text x="1175" y="377" text-anchor="middle" class="small">(quantity and location)</text>
+<path d="M1305 362H1340" class="flow"/>
+<rect x="1375" y="332" width="270" height="60" rx="11" class="activity"/>
+<text x="1510" y="357" text-anchor="middle" class="label">Products Available</text>
+<text x="1510" y="377" text-anchor="middle" class="small">(warehouse stock)</text>
+
+<!-- main process branches -->
+<path d="M1510 392V432H185" class="bus"/>
+<path d="M185 432V460" class="flow"/>
+<text x="40" y="452" class="section">INVENTORY OPERATIONS</text>
+
+<rect x="55" y="460" width="260" height="64" rx="11" class="activity"/>
+<text x="185" y="486" text-anchor="middle" class="label">Manage Inventory</text>
+<text x="185" y="507" text-anchor="middle" class="small">(products, barcode, locations)</text>
+<rect x="385" y="460" width="260" height="64" rx="11" class="activity"/>
+<text x="515" y="486" text-anchor="middle" class="label">Process Customer Orders</text>
+<text x="515" y="507" text-anchor="middle" class="small">(availability and confirmation)</text>
+<rect x="715" y="460" width="260" height="64" rx="11" class="activity"/>
+<text x="845" y="486" text-anchor="middle" class="label">Process Stock Transfers</text>
+<text x="845" y="507" text-anchor="middle" class="small">(branch requests)</text>
+<rect x="1045" y="460" width="260" height="64" rx="11" class="activity"/>
+<text x="1175" y="486" text-anchor="middle" class="label">Monitor and Audit Stock</text>
+<text x="1175" y="507" text-anchor="middle" class="small">(physical count)</text>
+<rect x="1375" y="460" width="270" height="64" rx="11" class="activity"/>
+<text x="1510" y="486" text-anchor="middle" class="label">Returns and Disposal</text>
+<text x="1510" y="507" text-anchor="middle" class="small">(RMA and damaged stock)</text>
+
+<!-- second process row -->
+<path d="M185 524V570" class="flow"/><path d="M515 524V570" class="flow"/><path d="M845 524V570" class="flow"/>
+<path d="M1175 524V570" class="flow"/><path d="M1510 524V570" class="flow"/>
+<rect x="55" y="570" width="260" height="64" rx="11" class="activity"/>
+<text x="185" y="596" text-anchor="middle" class="label">Print Barcode Labels</text>
+<text x="185" y="617" text-anchor="middle" class="small">(assign warehouse location)</text>
+<rect x="385" y="570" width="260" height="64" rx="11" class="activity"/>
+<text x="515" y="596" text-anchor="middle" class="label">Approve / Fulfill Order</text>
+<text x="515" y="617" text-anchor="middle" class="small">(pick, pack, verify)</text>
+<rect x="715" y="570" width="260" height="64" rx="11" class="activity"/>
+<text x="845" y="596" text-anchor="middle" class="label">Transfer and Receive Stock</text>
+<text x="845" y="617" text-anchor="middle" class="small">(source to branch)</text>
+<rect x="1045" y="570" width="260" height="64" rx="11" class="activity"/>
+<text x="1175" y="596" text-anchor="middle" class="label">Adjust Stock Records</text>
+<text x="1175" y="617" text-anchor="middle" class="small">(approved discrepancy)</text>
+<rect x="1375" y="570" width="270" height="64" rx="11" class="activity"/>
+<text x="1510" y="596" text-anchor="middle" class="label">Inspect Return / Disposal</text>
+<text x="1510" y="617" text-anchor="middle" class="small">(reusable or defective)</text>
+
+<!-- converge -->
+<path d="M185 634V675H845" class="bus"/><path d="M515 634V675" class="bus"/>
+<path d="M845 634V675" class="flow"/><path d="M1175 634V675" class="bus"/>
+<path d="M1510 634V675" class="bus"/>
+<rect x="715" y="675" width="260" height="64" rx="11" class="activity"/>
+<text x="845" y="701" text-anchor="middle" class="label">Track and Update Stock</text>
+<text x="845" y="722" text-anchor="middle" class="small">(quantities, locations, status)</text>
+
+<!-- fulfillment and audit -->
+<path d="M845 739V780H515" class="flow"/>
+<path d="M515 780V805" class="flow"/>
+<rect x="385" y="805" width="260" height="64" rx="11" class="activity"/>
+<text x="515" y="831" text-anchor="middle" class="label">Prepare Delivery / Return</text>
+<text x="515" y="852" text-anchor="middle" class="small">(customer transaction)</text>
+<path d="M645 837H1010" class="flow"/>
+<rect x="1045" y="805" width="260" height="64" rx="11" class="activity"/>
+<text x="1175" y="831" text-anchor="middle" class="label">Persist and Audit</text>
+<text x="1175" y="852" text-anchor="middle" class="small">(transactions and records)</text>
+<path d="M1175 869V910" class="flow"/>
+<rect x="1045" y="910" width="260" height="64" rx="11" class="activity"/>
+<text x="1175" y="936" text-anchor="middle" class="label">Generate Audit Reports</text>
+<text x="1175" y="957" text-anchor="middle" class="small">(management review)</text>
+<path d="M1045 942H185V1000" class="bus"/>
+
+<!-- customer order / returns detail -->
+<text x="40" y="1030" class="section">CUSTOMER AND WAREHOUSE FULFILLMENT</text>
+<rect x="55" y="1050" width="260" height="64" rx="11" class="activity"/>
+<text x="185" y="1076" text-anchor="middle" class="label">Receive Customer Order</text>
+<text x="185" y="1097" text-anchor="middle" class="small">(sales department)</text>
+<path d="M315 1082H515" class="flow"/>
+<rect x="515" y="1050" width="260" height="64" rx="11" class="activity"/>
+<text x="645" y="1076" text-anchor="middle" class="label">Check Availability</text>
+<text x="645" y="1097" text-anchor="middle" class="small">(sufficient stock?)</text>
+<path d="M775 1082H845" class="flow"/>
+<rect x="845" y="1050" width="260" height="64" rx="11" class="activity"/>
+<text x="975" y="1076" text-anchor="middle" class="label">Deduct Inventory</text>
+<text x="975" y="1097" text-anchor="middle" class="small">(completed order)</text>
+<path d="M1105 1082H1340" class="flow"/>
+<rect x="1375" y="1050" width="270" height="64" rx="11" class="activity"/>
+<text x="1510" y="1076" text-anchor="middle" class="label">Customer Receives Products</text>
+<text x="1510" y="1097" text-anchor="middle" class="small">(delivery completed)</text>
+
+<!-- returns disposal -->
+<path d="M1510 1114V1160H185" class="bus"/><path d="M185 1160V1180" class="flow"/>
+<rect x="55" y="1180" width="260" height="64" rx="11" class="activity"/>
+<text x="185" y="1206" text-anchor="middle" class="label">Create Return Request</text>
+<text x="185" y="1227" text-anchor="middle" class="small">(defective or incorrect product)</text>
+<path d="M315 1212H515" class="flow"/>
+<rect x="515" y="1180" width="260" height="64" rx="11" class="activity"/>
+<text x="645" y="1206" text-anchor="middle" class="label">Review and Approve RMA</text>
+<text x="645" y="1227" text-anchor="middle" class="small">(inventory manager)</text>
+<path d="M775 1212H845" class="flow"/>
+<rect x="845" y="1180" width="260" height="64" rx="11" class="activity"/>
+<text x="975" y="1206" text-anchor="middle" class="label">Inspect Returned Item</text>
+<text x="975" y="1227" text-anchor="middle" class="small">(warehouse staff)</text>
+<path d="M1105 1212H1175" class="flow"/>
+<rect x="1175" y="1180" width="260" height="64" rx="11" class="activity"/>
+<text x="1305" y="1206" text-anchor="middle" class="label">Restock or Mark Defective</text>
+<text x="1305" y="1227" text-anchor="middle" class="small">(inventory status)</text>
+
+<path d="M1305 1244V1285H1510" class="flow"/>
+<rect x="1375" y="1285" width="270" height="64" rx="11" class="activity"/>
+<text x="1510" y="1311" text-anchor="middle" class="label">Identify Items for Disposal</text>
+<text x="1510" y="1332" text-anchor="middle" class="small">(expired, damaged, obsolete)</text>
+<path d="M1375 1317H1175" class="flow"/>
+<rect x="1045" y="1370" width="260" height="64" rx="11" class="activity"/>
+<text x="1175" y="1396" text-anchor="middle" class="label">Approve and Record Disposal</text>
+<text x="1175" y="1417" text-anchor="middle" class="small">(audit history)</text>
+<path d="M1510 1349V1402H1305" class="flow"/>
+
+<!-- end -->
+<path d="M1175 1434V1500" class="flow"/>
+<circle cx="1175" cy="1530" r="18" fill="#fff" stroke="#222" stroke-width="3"/>
+<circle cx="1175" cy="1530" r="9" fill="#222"/>
+<text x="1175" y="1580" text-anchor="middle" class="sub">Inventory transactions, reports, and audit records completed</text>
+</svg>

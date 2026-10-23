@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="1900" viewBox="0 0 1150 1900">
+<defs>
+ <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#222"/></marker>
+ <style>
+  .title{font:700 21px Arial;fill:#111}.sub{font:14px Arial;fill:#222}.head{font:700 13px Arial;fill:#111}
+  .actor{fill:#fff;stroke:#222;stroke-width:1.5}.life{stroke:#777;stroke-width:1.5;stroke-dasharray:7 6}
+  .act{fill:#eee;stroke:#222;stroke-width:1.2}.msg{stroke:#222;stroke-width:1.4;marker-end:url(#arrow)}
+  .reply{stroke:#555;stroke-width:1.4;stroke-dasharray:6 5;marker-end:url(#arrow)}
+  .txt{font:13px Arial;fill:#111}.section{fill:#fff;stroke:#222;stroke-width:1.5}.sectionText{font:700 13px Arial;fill:#111}
+ </style>
+</defs>
+<rect width="1150" height="1900" fill="#fff"/>
+<text x="575" y="28" text-anchor="middle" class="title">Level 0 Sequence Diagram - Inventoros Inventory &amp; Warehouse Management System</text>
+<text x="575" y="50" text-anchor="middle" class="sub">(Context / High-Level Flow)</text>
+
+<g class="actor">
+ <rect x="28" y="72" width="150" height="48"/><rect x="245" y="72" width="170" height="48"/>
+ <rect x="480" y="72" width="170" height="48"/><rect x="715" y="72" width="145" height="48"/>
+ <rect x="925" y="72" width="175" height="48"/>
+</g>
+<g class="head" text-anchor="middle">
+ <text x="103" y="93">Customer</text><text x="103" y="110">(External Actor)</text>
+ <text x="330" y="93">Web / Mobile Interface</text><text x="330" y="110">(UI)</text>
+ <text x="565" y="93">Application Server</text><text x="565" y="110">(Inventoros)</text>
+ <text x="787" y="93">Database</text><text x="787" y="110">(MySQL)</text>
+ <text x="1012" y="93">Warehouse Staff</text><text x="1012" y="110">(Internal Actor)</text>
+</g>
+<g class="life"><path d="M103 120V1810"/><path d="M330 120V1810"/><path d="M565 120V1810"/><path d="M787 120V1810"/><path d="M1012 120V1810"/></g>
+
+<!-- 1 -->
+<rect x="28" y="145" width="245" height="26" class="section"/><text x="38" y="163" class="sectionText">1. Product Procurement / Receiving</text>
+<path d="M330 200H565" class="msg"/><text x="447" y="193" text-anchor="middle" class="txt">1.1 Monitor stock and create PO</text>
+<path d="M565 240H787" class="msg"/><text x="676" y="233" text-anchor="middle" class="txt">1.2 Save approved purchase order</text>
+<path d="M565 280H1012" class="msg"/><text x="788" y="273" text-anchor="middle" class="txt">1.3 Send receiving request</text>
+<path d="M1012 320H565" class="msg"/><text x="788" y="313" text-anchor="middle" class="txt">1.4 Inspect, label, and record products</text>
+<path d="M565 360H787" class="msg"/><text x="676" y="353" text-anchor="middle" class="txt">1.5 Update inventory quantity</text>
+<g class="act"><rect x="322" y="197" width="16" height="48"/><rect x="557" y="237" width="16" height="128"/><rect x="779" y="237" width="16" height="48"/><rect x="1004" y="277" width="16" height="48"/></g>
+
+<!-- 2 -->
+<rect x="28" y="405" width="220" height="26" class="section"/><text x="38" y="423" class="sectionText">2. Customer Order Processing</text>
+<path d="M103 460H330" class="msg"/><text x="216" y="453" text-anchor="middle" class="txt">2.1 Submit customer order</text>
+<path d="M330 500H565" class="msg"/><text x="447" y="493" text-anchor="middle" class="txt">2.2 Check product availability</text>
+<path d="M565 540H1012" class="msg"/><text x="788" y="533" text-anchor="middle" class="txt">2.3 Pick, pack, and verify order</text>
+<path d="M565 580H787" class="msg"/><text x="676" y="573" text-anchor="middle" class="txt">2.4 Deduct inventory and record sale</text>
+<path d="M1012 620H103" class="reply"/><text x="557" y="613" text-anchor="middle" class="txt">2.5 Prepare and deliver products</text>
+<g class="act"><rect x="95" y="457" width="16" height="48"/><rect x="322" y="457" width="16" height="48"/><rect x="557" y="497" width="16" height="88"/><rect x="1004" y="537" width="16" height="48"/></g>
+
+<!-- 3 -->
+<rect x="28" y="665" width="205" height="26" class="section"/><text x="38" y="683" class="sectionText">3. Stock Transfer</text>
+<path d="M103 720H565" class="msg"/><text x="334" y="713" text-anchor="middle" class="txt">3.1 Submit branch transfer request</text>
+<path d="M565 760H787" class="msg"/><text x="676" y="753" text-anchor="middle" class="txt">3.2 Review stock and approve transfer</text>
+<path d="M565 800H1012" class="msg"/><text x="788" y="793" text-anchor="middle" class="txt">3.3 Prepare and transfer products</text>
+<path d="M1012 840H565" class="msg"/><text x="788" y="833" text-anchor="middle" class="txt">3.4 Confirm receipt and change location</text>
+<g class="act"><rect x="95" y="717" width="16" height="48"/><rect x="557" y="757" width="16" height="88"/><rect x="1004" y="797" width="16" height="48"/></g>
+
+<!-- 4 -->
+<rect x="28" y="885" width="240" height="26" class="section"/><text x="38" y="903" class="sectionText">4. Inventory Monitoring / Audit</text>
+<path d="M1012 940H565" class="msg"/><text x="788" y="933" text-anchor="middle" class="txt">4.1 Submit physical inventory count</text>
+<path d="M565 980H787" class="msg"/><text x="676" y="973" text-anchor="middle" class="txt">4.2 Retrieve and compare records</text>
+<path d="M565 1020H330" class="msg"/><text x="447" y="1013" text-anchor="middle" class="txt">4.3 Save approved stock adjustment</text>
+<path d="M565 1060H330" class="reply"/><text x="447" y="1053" text-anchor="middle" class="txt">4.4 Generate audit report</text>
+<g class="act"><rect x="1004" y="937" width="16" height="48"/><rect x="557" y="977" width="16" height="88"/><rect x="322" y="1017" width="16" height="48"/></g>
+
+<!-- 5 -->
+<rect x="28" y="1105" width="210" height="26" class="section"/><text x="38" y="1123" class="sectionText">5. Product Returns (RMA)</text>
+<path d="M103 1160H330" class="msg"/><text x="216" y="1153" text-anchor="middle" class="txt">5.1 Report defective product</text>
+<path d="M330 1200H565" class="msg"/><text x="447" y="1193" text-anchor="middle" class="txt">5.2 Create and approve return request</text>
+<path d="M103 1240H1012" class="msg"/><text x="557" y="1233" text-anchor="middle" class="txt">5.3 Return and inspect product</text>
+<path d="M1012 1280H565" class="msg"/><text x="788" y="1273" text-anchor="middle" class="txt">5.4 Mark reusable or defective</text>
+<path d="M565 1320H787" class="msg"/><text x="676" y="1313" text-anchor="middle" class="txt">5.5 Update inventory records</text>
+<g class="act"><rect x="95" y="1157" width="16" height="48"/><rect x="322" y="1157" width="16" height="48"/><rect x="557" y="1197" width="16" height="128"/><rect x="1004" y="1237" width="16" height="48"/></g>
+
+<!-- 6 -->
+<rect x="28" y="1365" width="180" height="26" class="section"/><text x="38" y="1383" class="sectionText">6. Inventory Disposal</text>
+<path d="M1012 1420H565" class="msg"/><text x="788" y="1413" text-anchor="middle" class="txt">6.1 Identify items for disposal</text>
+<path d="M565 1460H330" class="msg"/><text x="447" y="1453" text-anchor="middle" class="txt">6.2 Submit disposal request</text>
+<path d="M330 1500H565" class="msg"/><text x="447" y="1493" text-anchor="middle" class="txt">6.3 Approve disposal</text>
+<path d="M565 1540H1012" class="msg"/><text x="788" y="1533" text-anchor="middle" class="txt">6.4 Remove and dispose products</text>
+<path d="M1012 1580H565" class="msg"/><text x="788" y="1573" text-anchor="middle" class="txt">6.5 Record disposal and update stock</text>
+<g class="act"><rect x="1004" y="1417" width="16" height="48"/><rect x="557" y="1457" width="16" height="128"/><rect x="322" y="1457" width="16" height="48"/></g>
+
+<text x="575" y="1745" text-anchor="middle" class="sub">Solid arrows = action or request</text>
+<text x="575" y="1768" text-anchor="middle" class="sub">Dashed arrows = confirmation or completed response</text>
+</svg>

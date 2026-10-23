@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1692" height="2085" viewBox="0 0 1692 2085">
+<title>Inventoros Laravel Class Diagram</title><desc>Editable vector class diagram generated from Inventoros models.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker></defs>
+<style>.bg{fill:#f8fafc}.title{font:700 28px Arial;fill:#0f172a}.sub{font:13px Arial;fill:#475569}.card{fill:#fff;stroke:#334155;stroke-width:1.5}.head{fill:#1e3a8a}.base{fill:#ede9fe}.name{font:700 15px Arial;fill:#fff}.field{font:12px Consolas,monospace;fill:#1e293b}.line{stroke:#64748b;stroke-width:1.2;fill:none;marker-end:url(#arrow);opacity:.7}.label{font:11px Arial;fill:#475569}</style>
+<rect class="bg" width="100%" height="100%"/><text class="title" x="40" y="42">Inventoros Laravel Class Diagram</text><text class="sub" x="40" y="67">41 application models • attributes, main methods, inheritance, and relationships</text>
+<path class="line" d="M190 204 L846 204"/>
+<path class="line" d="M518 204 L1174 204"/>
+<path class="line" d="M190 204 L1502 204"/>
+<path class="line" d="M190 204 L190 414"/>
+<path class="line" d="M190 204 L518 414"/>
+<path class="line" d="M190 204 L846 414"/>
+<path class="line" d="M190 204 L1174 414"/>
+<path class="line" d="M190 204 L1502 414"/>
+<path class="line" d="M190 204 L190 624"/>
+<path class="line" d="M190 204 L518 624"/>
+<path class="line" d="M190 204 L846 624"/>
+<path class="line" d="M190 204 L1174 624"/>
+<path class="line" d="M190 204 L1502 624"/>
+<path class="line" d="M190 204 L190 834"/>
+<path class="line" d="M190 204 L518 834"/>
+<path class="line" d="M190 204 L846 834"/>
+<path class="line" d="M190 204 L1174 834"/>
+<path class="line" d="M190 204 L1502 834"/>
+<path class="line" d="M190 204 L190 1044"/>
+<path class="line" d="M190 204 L518 1044"/>
+<path class="line" d="M190 204 L846 1044"/>
+<path class="line" d="M190 204 L1174 1044"/>
+<path class="line" d="M190 204 L1502 1044"/>
+<path class="line" d="M190 204 L190 1254"/>
+<path class="line" d="M190 204 L518 1254"/>
+<path class="line" d="M190 204 L846 1254"/>
+<path class="line" d="M190 204 L1174 1254"/>
+<path class="line" d="M190 204 L1502 1254"/>
+<path class="line" d="M190 204 L190 1464"/>
+<path class="line" d="M190 204 L518 1464"/>
+<path class="line" d="M190 204 L846 1464"/>
+<path class="line" d="M190 204 L1174 1464"/>
+<path class="line" d="M190 204 L1502 1464"/>
+<path class="line" d="M190 204 L190 1674"/>
+<path class="line" d="M190 204 L518 1674"/>
+<path class="line" d="M190 204 L846 1674"/>
+<path class="line" d="M190 204 L1174 1674"/>
+<path class="line" d="M190 204 L1502 1674"/>
+<path class="line" d="M190 204 L190 1884"/>
+<path class="line" d="M846 204 L1174 204"/>
+<text class="label" x="1010" y="204">users</text>
+<path class="line" d="M846 204 L518 414"/>
+<text class="label" x="682" y="309">products</text>
+<path class="line" d="M846 204 L190 834"/>
+<text class="label" x="518" y="519">warehouses</text>
+<path class="line" d="M846 204 L846 834"/>
+<text class="label" x="846" y="519">customers</text>
+<path class="line" d="M846 204 L518 834"/>
+<text class="label" x="682" y="519">suppliers</text>
+<path class="line" d="M846 204 L1174 834"/>
+<text class="label" x="1010" y="519">orders</text>
+<path class="line" d="M846 204 L846 1044"/>
+<text class="label" x="846" y="624">purchaseOrders</text>
+<path class="line" d="M846 204 L1502 1044"/>
+<text class="label" x="1174" y="624">adjustments</text>
+<path class="line" d="M846 204 L190 1464"/>
+<text class="label" x="518" y="834">workOrders</text>
+<path class="line" d="M846 204 L846 1464"/>
+<text class="label" x="846" y="834">activityLogs</text>
+<path class="line" d="M846 204 L1174 1464"/>
+<text class="label" x="1010" y="834">notifications</text>
+<path class="line" d="M846 204 L1502 1464"/>
+<text class="label" x="1174" y="834">webhooks</text>
+<path class="line" d="M846 204 L518 1674"/>
+<text class="label" x="682" y="939">settings</text>
+<path class="line" d="M1174 204 L1502 204"/>
+<text class="label" x="1338" y="204">roles</text>
+<path class="line" d="M1502 204 L190 414"/>
+<text class="label" x="846" y="309">permissionSets</text>
+<path class="line" d="M190 834 L1174 204"/>
+<text class="label" x="682" y="519">users</text>
+<path class="line" d="M846 414 L518 414"/>
+<text class="label" x="682" y="414">products</text>
+<path class="line" d="M846 414 L846 414"/>
+<text class="label" x="846" y="414">children</text>
+<path class="line" d="M190 834 L1174 414"/>
+<text class="label" x="682" y="624">locations</text>
+<path class="line" d="M1174 414 L518 414"/>
+<text class="label" x="846" y="414">primaryProducts</text>
+<path class="line" d="M518 414 L1502 414"/>
+<text class="label" x="1010" y="414">variants</text>
+<path class="line" d="M518 414 L190 624"/>
+<text class="label" x="354" y="519">options</text>
+<path class="line" d="M518 414 L518 624"/>
+<text class="label" x="518" y="519">stocks</text>
+<path class="line" d="M1174 414 L518 624"/>
+<text class="label" x="846" y="519">stocks</text>
+<path class="line" d="M518 414 L846 624"/>
+<text class="label" x="682" y="519">batches</text>
+<path class="line" d="M518 414 L1174 624"/>
+<text class="label" x="846" y="519">serials</text>
+<path class="line" d="M518 414 L1502 624"/>
+<text class="label" x="1010" y="519">parentOrComponent</text>
+<path class="line" d="M518 834 L518 414"/>
+<text class="label" x="518" y="624">products</text>
+<path class="line" d="M846 834 L1174 834"/>
+<text class="label" x="1010" y="834">orders</text>
+<path class="line" d="M190 834 L1174 834"/>
+<text class="label" x="682" y="834">fulfills</text>
+<path class="line" d="M1174 834 L1502 834"/>
+<text class="label" x="1338" y="834">items</text>
+<path class="line" d="M518 414 L1502 834"/>
+<text class="label" x="1010" y="624">orderedProduct</text>
+<path class="line" d="M1502 414 L1502 834"/>
+<text class="label" x="1502" y="624">variant</text>
+<path class="line" d="M1174 834 L190 1044"/>
+<text class="label" x="682" y="939">returns</text>
+<path class="line" d="M190 1044 L518 1044"/>
+<text class="label" x="354" y="1044">items</text>
+<path class="line" d="M518 414 L518 1044"/>
+<text class="label" x="518" y="729">returnedProduct</text>
+<path class="line" d="M518 834 L846 1044"/>
+<text class="label" x="682" y="939">purchaseOrders</text>
+<path class="line" d="M190 834 L846 1044"/>
+<text class="label" x="518" y="939">receives</text>
+<path class="line" d="M846 1044 L1174 1044"/>
+<text class="label" x="1010" y="1044">items</text>
+<path class="line" d="M518 414 L1174 1044"/>
+<text class="label" x="846" y="729">purchasedProduct</text>
+<path class="line" d="M190 1254 L518 1254"/>
+<text class="label" x="354" y="1254">items</text>
+<path class="line" d="M518 414 L518 1254"/>
+<text class="label" x="518" y="834">transferredProduct</text>
+<path class="line" d="M846 1254 L1174 1254"/>
+<text class="label" x="1010" y="1254">items</text>
+<path class="line" d="M518 414 L1174 1254"/>
+<text class="label" x="846" y="834">countedProduct</text>
+<path class="line" d="M1502 834 L1502 1254"/>
+<text class="label" x="1502" y="1044">allocations</text>
+<path class="line" d="M846 624 L1502 1254"/>
+<text class="label" x="1174" y="939">allocations</text>
+<path class="line" d="M846 624 L1174 624"/>
+<text class="label" x="1010" y="624">serials</text>
+<path class="line" d="M1502 834 L1174 624"/>
+<text class="label" x="1338" y="729">serials</text>
+<path class="line" d="M518 414 L190 1464"/>
+<text class="label" x="354" y="939">assemblyOrders</text>
+<path class="line" d="M190 1464 L518 1464"/>
+<text class="label" x="354" y="1464">items</text>
+<path class="line" d="M518 414 L518 1464"/>
+<text class="label" x="518" y="939">consumedProduct</text>
+<path class="line" d="M1502 1464 L190 1674"/>
+<text class="label" x="846" y="1569">deliveries</text>
+<g><rect class="card" x="40" y="115" width="300" height="178" rx="7"/><rect x="40" y="115" width="300" height="30" rx="7" fill="#6b21a8"/><text class="name" x="52" y="135">Model</text>
+</g>
+<g><rect class="card" x="368" y="115" width="300" height="178" rx="7"/><rect x="368" y="115" width="300" height="30" rx="7" fill="#6b21a8"/><text class="name" x="380" y="135">Authenticatable</text>
+</g>
+<g><rect class="card" x="696" y="115" width="300" height="178" rx="7"/><rect x="696" y="115" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="708" y="135">Organization</text>
+<text class="field" x="708" y="164">int id</text>
+<text class="field" x="708" y="180">string name</text>
+<text class="field" x="708" y="196">string slug</text>
+<text class="field" x="708" y="212">users()</text>
+<text class="field" x="708" y="228">products()</text>
+<text class="field" x="708" y="244">scopeActive()</text>
+</g>
+<g><rect class="card" x="1024" y="115" width="300" height="178" rx="7"/><rect x="1024" y="115" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="1036" y="135">User</text>
+<text class="field" x="1036" y="164">int id</text>
+<text class="field" x="1036" y="180">int organization_id</text>
+<text class="field" x="1036" y="196">string name</text>
+<text class="field" x="1036" y="212">string email</text>
+<text class="field" x="1036" y="228">organization()</text>
+<text class="field" x="1036" y="244">roles()</text>
+<text class="field" x="1036" y="260">isAdmin()</text>
+<text class="field" x="1036" y="276">hasPermission()</text>
+<text class="field" x="1036" y="292">… 1 more</text>
+</g>
+<g><rect class="card" x="1352" y="115" width="300" height="178" rx="7"/><rect x="1352" y="115" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="1364" y="135">Role</text>
+<text class="field" x="1364" y="164">int id</text>
+<text class="field" x="1364" y="180">int organization_id</text>
+<text class="field" x="1364" y="196">string name</text>
+<text class="field" x="1364" y="212">string slug</text>
+<text class="field" x="1364" y="228">organization()</text>
+<text class="field" x="1364" y="244">users()</text>
+</g>
+<g><rect class="card" x="40" y="325" width="300" height="178" rx="7"/><rect x="40" y="325" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="52" y="345">PermissionSet</text>
+<text class="field" x="52" y="374">int id</text>
+<text class="field" x="52" y="390">int organization_id</text>
+<text class="field" x="52" y="406">string name</text>
+<text class="field" x="52" y="422">json permissions</text>
+<text class="field" x="52" y="438">organization()</text>
+<text class="field" x="52" y="454">roles()</text>
+<text class="field" x="52" y="470">hasPermission()</text>
+</g>
+<g><rect class="card" x="368" y="325" width="300" height="178" rx="7"/><rect x="368" y="325" width="300" height="30" rx="7" fill="#0f766e"/><text class="name" x="380" y="345">Product</text>
+<text class="field" x="380" y="374">int id</text>
+<text class="field" x="380" y="390">int organization_id</text>
+<text class="field" x="380" y="406">int category_id</text>
+<text class="field" x="380" y="422">int location_id</text>
+<text class="field" x="380" y="438">string sku</text>
+<text class="field" x="380" y="454">string name</text>
+<text class="field" x="380" y="470">decimal price</text>
+<text class="field" x="380" y="486">int stock</text>
+<text class="field" x="380" y="502">… 9 more</text>
+</g>
+<g><rect class="card" x="696" y="325" width="300" height="178" rx="7"/><rect x="696" y="325" width="300" height="30" rx="7" fill="#0f766e"/><text class="name" x="708" y="345">ProductCategory</text>
+<text class="field" x="708" y="374">int id</text>
+<text class="field" x="708" y="390">int organization_id</text>
+<text class="field" x="708" y="406">int parent_id</text>
+<text class="field" x="708" y="422">string name</text>
+<text class="field" x="708" y="438">organization()</text>
+<text class="field" x="708" y="454">parent()</text>
+<text class="field" x="708" y="470">children()</text>
+<text class="field" x="708" y="486">products()</text>
+</g>
+<g><rect class="card" x="1024" y="325" width="300" height="178" rx="7"/><rect x="1024" y="325" width="300" height="30" rx="7" fill="#0f766e"/><text class="name" x="1036" y="345">ProductLocation</text>
+<text class="field" x="1036" y="374">int id</text>
+<text class="field" x="1036" y="390">int organization_id</text>
+<text class="field" x="1036" y="406">int warehouse_id</text>
+<text class="field" x="1036" y="422">string name</text>
+<text class="field" x="1036" y="438">organization()</text>
+<text class="field" x="1036" y="454">warehouse()</text>
+<text class="field" x="1036" y="470">products()</text>
+<text class="field" x="1036" y="486">stocks()</text>
+</g>
+<g><rect class="card" x="1352" y="325" width="300" height="178" rx="7"/><rect x="1352" y="325" width="300" height="30" rx="7" fill="#0f766e"/><text class="name" x="1364" y="345">ProductVariant</text>
+<text class="field" x="1364" y="374">int id</text>
+<text class="field" x="1364" y="390">int product_id</text>
+<text class="field" x="1364" y="406">string sku</text>
+<text class="field" x="1364" y="422">string name</text>
+<text class="field" x="1364" y="438">decimal price</text>
+<text class="field" x="1364" y="454">product()</text>
+<text class="field" x="1364" y="470">organization()</text>
+</g>
+<g><rect class="card" x="40" y="535" width="300" height="178" rx="7"/><rect x="40" y="535" width="300" height="30" rx="7" fill="#0f766e"/><text class="name" x="52" y="555">ProductOption</text>
+<text class="field" x="52" y="584">int id</text>
+<text class="field" x="52" y="600">int product_id</text>
+<text class="field" x="52" y="616">string name</text>
+<text class="field" x="52" y="632">json values</text>
+<text class="field" x="52" y="648">product()</text>
+</g>
+<g><rect class="card" x="368" y="535" width="300" height="178" rx="7"/><rect x="368" y="535" width="300" height="30" rx="7" fill="#0f766e"/><text class="name" x="380" y="555">ProductLocationStock</text>
+<text class="field" x="380" y="584">int id</text>
+<text class="field" x="380" y="600">int product_id</text>
+<text class="field" x="380" y="616">int product_location_id</text>
+<text class="field" x="380" y="632">int quantity</text>
+<text class="field" x="380" y="648">int reserved_quantity</text>
+<text class="field" x="380" y="664">product()</text>
+<text class="field" x="380" y="680">location()</text>
+<text class="field" x="380" y="696">organization()</text>
+</g>
+<g><rect class="card" x="696" y="535" width="300" height="178" rx="7"/><rect x="696" y="535" width="300" height="30" rx="7" fill="#0f766e"/><text class="name" x="708" y="555">ProductBatch</text>
+<text class="field" x="708" y="584">int id</text>
+<text class="field" x="708" y="600">int product_id</text>
+<text class="field" x="708" y="616">int warehouse_id</text>
+<text class="field" x="708" y="632">int location_id</text>
+<text class="field" x="708" y="648">string batch_number</text>
+<text class="field" x="708" y="664">decimal quantity</text>
+<text class="field" x="708" y="680">product()</text>
+<text class="field" x="708" y="696">warehouse()</text>
+<text class="field" x="708" y="712">… 2 more</text>
+</g>
+<g><rect class="card" x="1024" y="535" width="300" height="178" rx="7"/><rect x="1024" y="535" width="300" height="30" rx="7" fill="#0f766e"/><text class="name" x="1036" y="555">ProductSerial</text>
+<text class="field" x="1036" y="584">int id</text>
+<text class="field" x="1036" y="600">int product_id</text>
+<text class="field" x="1036" y="616">int batch_id</text>
+<text class="field" x="1036" y="632">int order_item_id</text>
+<text class="field" x="1036" y="648">string serial_number</text>
+<text class="field" x="1036" y="664">string status</text>
+<text class="field" x="1036" y="680">product()</text>
+<text class="field" x="1036" y="696">batch()</text>
+<text class="field" x="1036" y="712">… 1 more</text>
+</g>
+<g><rect class="card" x="1352" y="535" width="300" height="178" rx="7"/><rect x="1352" y="535" width="300" height="30" rx="7" fill="#0f766e"/><text class="name" x="1364" y="555">ProductComponent</text>
+<text class="field" x="1364" y="584">int id</text>
+<text class="field" x="1364" y="600">int parent_product_id</text>
+<text class="field" x="1364" y="616">int component_product_id</text>
+<text class="field" x="1364" y="632">decimal quantity</text>
+<text class="field" x="1364" y="648">parentProduct()</text>
+<text class="field" x="1364" y="664">componentProduct()</text>
+</g>
+<g><rect class="card" x="40" y="745" width="300" height="178" rx="7"/><rect x="40" y="745" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="52" y="765">Warehouse</text>
+<text class="field" x="52" y="794">int id</text>
+<text class="field" x="52" y="810">int organization_id</text>
+<text class="field" x="52" y="826">string name</text>
+<text class="field" x="52" y="842">string code</text>
+<text class="field" x="52" y="858">bool is_default</text>
+<text class="field" x="52" y="874">organization()</text>
+<text class="field" x="52" y="890">users()</text>
+<text class="field" x="52" y="906">locations()</text>
+<text class="field" x="52" y="922">… 1 more</text>
+</g>
+<g><rect class="card" x="368" y="745" width="300" height="178" rx="7"/><rect x="368" y="745" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="380" y="765">Supplier</text>
+<text class="field" x="380" y="794">int id</text>
+<text class="field" x="380" y="810">int organization_id</text>
+<text class="field" x="380" y="826">string name</text>
+<text class="field" x="380" y="842">string email</text>
+<text class="field" x="380" y="858">organization()</text>
+<text class="field" x="380" y="874">products()</text>
+<text class="field" x="380" y="890">purchaseOrders()</text>
+</g>
+<g><rect class="card" x="696" y="745" width="300" height="178" rx="7"/><rect x="696" y="745" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="708" y="765">Customer</text>
+<text class="field" x="708" y="794">int id</text>
+<text class="field" x="708" y="810">int organization_id</text>
+<text class="field" x="708" y="826">string name</text>
+<text class="field" x="708" y="842">string email</text>
+<text class="field" x="708" y="858">organization()</text>
+<text class="field" x="708" y="874">orders()</text>
+<text class="field" x="708" y="890">fullBillingAddress()</text>
+<text class="field" x="708" y="906">fullShippingAddress()</text>
+</g>
+<g><rect class="card" x="1024" y="745" width="300" height="178" rx="7"/><rect x="1024" y="745" width="300" height="30" rx="7" fill="#c2410c"/><text class="name" x="1036" y="765">Order</text>
+<text class="field" x="1036" y="794">int id</text>
+<text class="field" x="1036" y="810">int organization_id</text>
+<text class="field" x="1036" y="826">int customer_id</text>
+<text class="field" x="1036" y="842">int warehouse_id</text>
+<text class="field" x="1036" y="858">string order_number</text>
+<text class="field" x="1036" y="874">string status</text>
+<text class="field" x="1036" y="890">organization()</text>
+<text class="field" x="1036" y="906">customer()</text>
+<text class="field" x="1036" y="922">… 7 more</text>
+</g>
+<g><rect class="card" x="1352" y="745" width="300" height="178" rx="7"/><rect x="1352" y="745" width="300" height="30" rx="7" fill="#c2410c"/><text class="name" x="1364" y="765">OrderItem</text>
+<text class="field" x="1364" y="794">int id</text>
+<text class="field" x="1364" y="810">int order_id</text>
+<text class="field" x="1364" y="826">int product_id</text>
+<text class="field" x="1364" y="842">int variant_id</text>
+<text class="field" x="1364" y="858">decimal quantity</text>
+<text class="field" x="1364" y="874">decimal unit_price</text>
+<text class="field" x="1364" y="890">order()</text>
+<text class="field" x="1364" y="906">product()</text>
+<text class="field" x="1364" y="922">… 3 more</text>
+</g>
+<g><rect class="card" x="40" y="955" width="300" height="178" rx="7"/><rect x="40" y="955" width="300" height="30" rx="7" fill="#c2410c"/><text class="name" x="52" y="975">ReturnOrder</text>
+<text class="field" x="52" y="1004">int id</text>
+<text class="field" x="52" y="1020">int organization_id</text>
+<text class="field" x="52" y="1036">int order_id</text>
+<text class="field" x="52" y="1052">string return_number</text>
+<text class="field" x="52" y="1068">string status</text>
+<text class="field" x="52" y="1084">organization()</text>
+<text class="field" x="52" y="1100">order()</text>
+<text class="field" x="52" y="1116">customer()</text>
+<text class="field" x="52" y="1132">… 1 more</text>
+</g>
+<g><rect class="card" x="368" y="955" width="300" height="178" rx="7"/><rect x="368" y="955" width="300" height="30" rx="7" fill="#c2410c"/><text class="name" x="380" y="975">ReturnOrderItem</text>
+<text class="field" x="380" y="1004">int id</text>
+<text class="field" x="380" y="1020">int return_order_id</text>
+<text class="field" x="380" y="1036">int product_id</text>
+<text class="field" x="380" y="1052">decimal quantity</text>
+<text class="field" x="380" y="1068">returnOrder()</text>
+<text class="field" x="380" y="1084">product()</text>
+</g>
+<g><rect class="card" x="696" y="955" width="300" height="178" rx="7"/><rect x="696" y="955" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="708" y="975">PurchaseOrder</text>
+<text class="field" x="708" y="1004">int id</text>
+<text class="field" x="708" y="1020">int organization_id</text>
+<text class="field" x="708" y="1036">int supplier_id</text>
+<text class="field" x="708" y="1052">int warehouse_id</text>
+<text class="field" x="708" y="1068">string purchase_order_number</text>
+<text class="field" x="708" y="1084">string status</text>
+<text class="field" x="708" y="1100">organization()</text>
+<text class="field" x="708" y="1116">supplier()</text>
+<text class="field" x="708" y="1132">… 2 more</text>
+</g>
+<g><rect class="card" x="1024" y="955" width="300" height="178" rx="7"/><rect x="1024" y="955" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="1036" y="975">PurchaseOrderItem</text>
+<text class="field" x="1036" y="1004">int id</text>
+<text class="field" x="1036" y="1020">int purchase_order_id</text>
+<text class="field" x="1036" y="1036">int product_id</text>
+<text class="field" x="1036" y="1052">decimal quantity</text>
+<text class="field" x="1036" y="1068">decimal received_quantity</text>
+<text class="field" x="1036" y="1084">purchaseOrder()</text>
+<text class="field" x="1036" y="1100">product()</text>
+</g>
+<g><rect class="card" x="1352" y="955" width="300" height="178" rx="7"/><rect x="1352" y="955" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="1364" y="975">StockAdjustment</text>
+<text class="field" x="1364" y="1004">int id</text>
+<text class="field" x="1364" y="1020">int organization_id</text>
+<text class="field" x="1364" y="1036">int product_id</text>
+<text class="field" x="1364" y="1052">int user_id</text>
+<text class="field" x="1364" y="1068">decimal quantity</text>
+<text class="field" x="1364" y="1084">string type</text>
+<text class="field" x="1364" y="1100">organization()</text>
+<text class="field" x="1364" y="1116">product()</text>
+<text class="field" x="1364" y="1132">… 1 more</text>
+</g>
+<g><rect class="card" x="40" y="1165" width="300" height="178" rx="7"/><rect x="40" y="1165" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="52" y="1185">StockTransfer</text>
+<text class="field" x="52" y="1214">int id</text>
+<text class="field" x="52" y="1230">int organization_id</text>
+<text class="field" x="52" y="1246">int from_location_id</text>
+<text class="field" x="52" y="1262">int to_location_id</text>
+<text class="field" x="52" y="1278">string status</text>
+<text class="field" x="52" y="1294">organization()</text>
+<text class="field" x="52" y="1310">fromLocation()</text>
+<text class="field" x="52" y="1326">toLocation()</text>
+<text class="field" x="52" y="1342">… 1 more</text>
+</g>
+<g><rect class="card" x="368" y="1165" width="300" height="178" rx="7"/><rect x="368" y="1165" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="380" y="1185">StockTransferItem</text>
+<text class="field" x="380" y="1214">int id</text>
+<text class="field" x="380" y="1230">int stock_transfer_id</text>
+<text class="field" x="380" y="1246">int product_id</text>
+<text class="field" x="380" y="1262">decimal quantity</text>
+<text class="field" x="380" y="1278">stockTransfer()</text>
+<text class="field" x="380" y="1294">product()</text>
+</g>
+<g><rect class="card" x="696" y="1165" width="300" height="178" rx="7"/><rect x="696" y="1165" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="708" y="1185">StockAudit</text>
+<text class="field" x="708" y="1214">int id</text>
+<text class="field" x="708" y="1230">int organization_id</text>
+<text class="field" x="708" y="1246">int user_id</text>
+<text class="field" x="708" y="1262">int location_id</text>
+<text class="field" x="708" y="1278">string audit_number</text>
+<text class="field" x="708" y="1294">string status</text>
+<text class="field" x="708" y="1310">organization()</text>
+<text class="field" x="708" y="1326">user()</text>
+<text class="field" x="708" y="1342">… 2 more</text>
+</g>
+<g><rect class="card" x="1024" y="1165" width="300" height="178" rx="7"/><rect x="1024" y="1165" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="1036" y="1185">StockAuditItem</text>
+<text class="field" x="1036" y="1214">int id</text>
+<text class="field" x="1036" y="1230">int stock_audit_id</text>
+<text class="field" x="1036" y="1246">int product_id</text>
+<text class="field" x="1036" y="1262">decimal expected_quantity</text>
+<text class="field" x="1036" y="1278">decimal counted_quantity</text>
+<text class="field" x="1036" y="1294">decimal variance</text>
+<text class="field" x="1036" y="1310">audit()</text>
+<text class="field" x="1036" y="1326">product()</text>
+<text class="field" x="1036" y="1342">… 1 more</text>
+</g>
+<g><rect class="card" x="1352" y="1165" width="300" height="178" rx="7"/><rect x="1352" y="1165" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="1364" y="1185">OrderItemBatchAllocation</text>
+<text class="field" x="1364" y="1214">int id</text>
+<text class="field" x="1364" y="1230">int organization_id</text>
+<text class="field" x="1364" y="1246">int order_item_id</text>
+<text class="field" x="1364" y="1262">int batch_id</text>
+<text class="field" x="1364" y="1278">decimal quantity</text>
+<text class="field" x="1364" y="1294">organization()</text>
+<text class="field" x="1364" y="1310">orderItem()</text>
+<text class="field" x="1364" y="1326">batch()</text>
+</g>
+<g><rect class="card" x="40" y="1375" width="300" height="178" rx="7"/><rect x="40" y="1375" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="52" y="1395">WorkOrder</text>
+<text class="field" x="52" y="1424">int id</text>
+<text class="field" x="52" y="1440">int organization_id</text>
+<text class="field" x="52" y="1456">int product_id</text>
+<text class="field" x="52" y="1472">int created_by</text>
+<text class="field" x="52" y="1488">int warehouse_id</text>
+<text class="field" x="52" y="1504">string work_order_number</text>
+<text class="field" x="52" y="1520">string status</text>
+<text class="field" x="52" y="1536">organization()</text>
+<text class="field" x="52" y="1552">… 4 more</text>
+</g>
+<g><rect class="card" x="368" y="1375" width="300" height="178" rx="7"/><rect x="368" y="1375" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="380" y="1395">WorkOrderItem</text>
+<text class="field" x="380" y="1424">int id</text>
+<text class="field" x="380" y="1440">int work_order_id</text>
+<text class="field" x="380" y="1456">int product_id</text>
+<text class="field" x="380" y="1472">decimal quantity_required</text>
+<text class="field" x="380" y="1488">decimal quantity_consumed</text>
+<text class="field" x="380" y="1504">workOrder()</text>
+<text class="field" x="380" y="1520">product()</text>
+</g>
+<g><rect class="card" x="696" y="1375" width="300" height="178" rx="7"/><rect x="696" y="1375" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="708" y="1395">ActivityLog</text>
+<text class="field" x="708" y="1424">int id</text>
+<text class="field" x="708" y="1440">int organization_id</text>
+<text class="field" x="708" y="1456">int user_id</text>
+<text class="field" x="708" y="1472">string event</text>
+<text class="field" x="708" y="1488">string description</text>
+<text class="field" x="708" y="1504">organization()</text>
+<text class="field" x="708" y="1520">user()</text>
+<text class="field" x="708" y="1536">subject()</text>
+<text class="field" x="708" y="1552">… 1 more</text>
+</g>
+<g><rect class="card" x="1024" y="1375" width="300" height="178" rx="7"/><rect x="1024" y="1375" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="1036" y="1395">Notification</text>
+<text class="field" x="1036" y="1424">int id</text>
+<text class="field" x="1036" y="1440">int organization_id</text>
+<text class="field" x="1036" y="1456">int user_id</text>
+<text class="field" x="1036" y="1472">string type</text>
+<text class="field" x="1036" y="1488">bool isRead</text>
+<text class="field" x="1036" y="1504">organization()</text>
+<text class="field" x="1036" y="1520">user()</text>
+<text class="field" x="1036" y="1536">markAsRead()</text>
+<text class="field" x="1036" y="1552">… 1 more</text>
+</g>
+<g><rect class="card" x="1352" y="1375" width="300" height="178" rx="7"/><rect x="1352" y="1375" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="1364" y="1395">Webhook</text>
+<text class="field" x="1364" y="1424">int id</text>
+<text class="field" x="1364" y="1440">int organization_id</text>
+<text class="field" x="1364" y="1456">string url</text>
+<text class="field" x="1364" y="1472">json events</text>
+<text class="field" x="1364" y="1488">organization()</text>
+<text class="field" x="1364" y="1504">deliveries()</text>
+</g>
+<g><rect class="card" x="40" y="1585" width="300" height="178" rx="7"/><rect x="40" y="1585" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="52" y="1605">WebhookDelivery</text>
+<text class="field" x="52" y="1634">int id</text>
+<text class="field" x="52" y="1650">int webhook_id</text>
+<text class="field" x="52" y="1666">int organization_id</text>
+<text class="field" x="52" y="1682">string event</text>
+<text class="field" x="52" y="1698">string status</text>
+<text class="field" x="52" y="1714">webhook()</text>
+<text class="field" x="52" y="1730">organization()</text>
+</g>
+<g><rect class="card" x="368" y="1585" width="300" height="178" rx="7"/><rect x="368" y="1585" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="380" y="1605">Setting</text>
+<text class="field" x="380" y="1634">int id</text>
+<text class="field" x="380" y="1650">int organization_id</text>
+<text class="field" x="380" y="1666">string key</text>
+<text class="field" x="380" y="1682">string value</text>
+<text class="field" x="380" y="1698">organization()</text>
+</g>
+<g><rect class="card" x="696" y="1585" width="300" height="178" rx="7"/><rect x="696" y="1585" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="708" y="1605">SystemSetting</text>
+<text class="field" x="708" y="1634">int id</text>
+<text class="field" x="708" y="1650">string key</text>
+<text class="field" x="708" y="1666">string value</text>
+<text class="field" x="708" y="1682">bool is_public</text>
+</g>
+<g><rect class="card" x="1024" y="1585" width="300" height="178" rx="7"/><rect x="1024" y="1585" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="1036" y="1605">SavedReport</text>
+<text class="field" x="1036" y="1634">int id</text>
+<text class="field" x="1036" y="1650">int organization_id</text>
+<text class="field" x="1036" y="1666">int user_id</text>
+<text class="field" x="1036" y="1682">string name</text>
+<text class="field" x="1036" y="1698">json configuration</text>
+<text class="field" x="1036" y="1714">organization()</text>
+<text class="field" x="1036" y="1730">user()</text>
+</g>
+<g><rect class="card" x="1352" y="1585" width="300" height="178" rx="7"/><rect x="1352" y="1585" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="1364" y="1605">DataExport</text>
+<text class="field" x="1364" y="1634">int id</text>
+<text class="field" x="1364" y="1650">int organization_id</text>
+<text class="field" x="1364" y="1666">int user_id</text>
+<text class="field" x="1364" y="1682">string status</text>
+<text class="field" x="1364" y="1698">string file_path</text>
+<text class="field" x="1364" y="1714">organization()</text>
+<text class="field" x="1364" y="1730">user()</text>
+<text class="field" x="1364" y="1746">isDownloadable()</text>
+</g>
+<g><rect class="card" x="40" y="1795" width="300" height="178" rx="7"/><rect x="40" y="1795" width="300" height="30" rx="7" fill="#1e3a8a"/><text class="name" x="52" y="1815">Plugin</text>
+<text class="field" x="52" y="1844">int id</text>
+<text class="field" x="52" y="1860">string name</text>
+<text class="field" x="52" y="1876">string slug</text>
+<text class="field" x="52" y="1892">bool is_active</text>
+</g>
+<text class="sub" x="40" y="2057">Upload this SVG to Canva. It is vector artwork; use Ungroup if Canva exposes the elements separately.</text></svg>

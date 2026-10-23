@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1500" viewBox="0 0 1900 1500" role="img" aria-labelledby="title desc">
+  <title id="title">Inventoros Full-System Activity Diagram</title>
+  <desc id="desc">UML activity diagram with swimlanes for the major Inventoros inventory management workflows.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#555"/>
+    </marker>
+    <style>
+      .title { font: 700 32px Arial, sans-serif; fill: #222; }
+      .subtitle { font: italic 17px Arial, sans-serif; fill: #444; }
+      .frame { fill: #fff; stroke: #555; stroke-width: 2.5; }
+      .lane-head { fill: #f7f6d8; stroke: #555; stroke-width: 2; }
+      .activity { fill: #fff; stroke: #444; stroke-width: 2; }
+      .decision { fill: #fff; stroke: #444; stroke-width: 2; }
+      .flow { fill: none; stroke: #555; stroke-width: 2; marker-end: url(#arrow); }
+      .fork { stroke: #222; stroke-width: 7; }
+      .text { font: 400 15px Arial, sans-serif; fill: #222; }
+      .name { font: 700 16px Arial, sans-serif; fill: #222; }
+      .lane { font: 700 17px Arial, sans-serif; fill: #222; }
+      .guard { font: italic 14px Arial, sans-serif; fill: #555; }
+      .note { font: italic 14px Arial, sans-serif; fill: #555; }
+    </style>
+  </defs>
+  <rect width="1900" height="1500" fill="#fff"/>
+  <text class="title" x="55" y="52">Full-System Activity Diagram</text>
+  <text class="subtitle" x="55" y="82">Shows the end-to-end activities and decisions across the Inventoros inventory and warehouse management system.</text>
+  <text class="subtitle" x="55" y="108">Swimlanes identify the actor or subsystem responsible for each activity.</text>
+
+  <rect class="frame" x="55" y="140" width="1780" height="1220"/>
+  <rect class="lane-head" x="55" y="140" width="355" height="54"/>
+  <rect class="lane-head" x="410" y="140" width="355" height="54"/>
+  <rect class="lane-head" x="765" y="140" width="355" height="54"/>
+  <rect class="lane-head" x="1120" y="140" width="355" height="54"/>
+  <rect class="lane-head" x="1475" y="140" width="360" height="54"/>
+  <text class="lane" x="232" y="174" text-anchor="middle">User / Staff</text>
+  <text class="lane" x="587" y="174" text-anchor="middle">Web / API Layer</text>
+  <text class="lane" x="942" y="174" text-anchor="middle">Core Services</text>
+  <text class="lane" x="1297" y="174" text-anchor="middle">Database / Queue</text>
+  <text class="lane" x="1655" y="174" text-anchor="middle">External Services</text>
+
+  <line x1="410" y1="140" x2="410" y2="1360" stroke="#555" stroke-width="2"/>
+  <line x1="765" y1="140" x2="765" y2="1360" stroke="#555" stroke-width="2"/>
+  <line x1="1120" y1="140" x2="1120" y2="1360" stroke="#555" stroke-width="2"/>
+  <line x1="1475" y1="140" x2="1475" y2="1360" stroke="#555" stroke-width="2"/>
+
+  <!-- start and authentication -->
+  <circle cx="232" cy="225" r="11" fill="#222"/>
+  <path class="flow" d="M232 236 V265"/>
+  <rect class="activity" x="125" y="265" width="215" height="62" rx="15"/>
+  <text class="name" x="232" y="291" text-anchor="middle">Log in with 2FA</text>
+  <text class="text" x="232" y="312" text-anchor="middle">user credentials</text>
+  <path class="flow" d="M340 296 H470"/>
+  <rect class="activity" x="470" y="265" width="215" height="62" rx="15"/>
+  <text class="name" x="577" y="291" text-anchor="middle">Authenticate</text>
+  <text class="text" x="577" y="312" text-anchor="middle">session / token</text>
+  <path class="flow" d="M685 296 H820"/>
+  <rect class="activity" x="820" y="265" width="215" height="62" rx="15"/>
+  <text class="name" x="927" y="291" text-anchor="middle">Authorize Access</text>
+  <text class="text" x="927" y="312" text-anchor="middle">roles / permissions</text>
+  <path class="flow" d="M1035 296 H1180"/>
+  <rect class="activity" x="1180" y="265" width="215" height="62" rx="15"/>
+  <text class="name" x="1287" y="291" text-anchor="middle">Create Session</text>
+  <text class="text" x="1287" y="312" text-anchor="middle">audit login</text>
+  <path class="flow" d="M1287 327 V365"/>
+  <rect class="activity" x="820" y="365" width="215" height="62" rx="15"/>
+  <text class="name" x="927" y="391" text-anchor="middle">Show Dashboard</text>
+  <text class="text" x="927" y="412" text-anchor="middle">system overview</text>
+  <path class="flow" d="M927 427 V470"/>
+
+  <!-- module selection -->
+  <path class="decision" d="M927 470 l25 25 -25 25 -25 -25 Z"/>
+  <text class="guard" x="970" y="499">select module</text>
+
+  <!-- fan-out -->
+  <path class="flow" d="M902 495 H500 V560"/>
+  <text class="guard" x="720" y="485">Catalog</text>
+  <path class="flow" d="M927 520 V560"/>
+  <text class="guard" x="945" y="545">Inventory</text>
+  <path class="flow" d="M952 495 H1150 V560"/>
+  <text class="guard" x="1030" y="485">Orders / Purchasing</text>
+  <path class="flow" d="M952 495 H1370 V560"/>
+  <text class="guard" x="1240" y="485">Production</text>
+  <!-- activities in module branches -->
+  <rect class="activity" x="400" y="560" width="200" height="70" rx="15"/>
+  <text class="name" x="500" y="587" text-anchor="middle">Manage Catalog</text>
+  <text class="text" x="500" y="610" text-anchor="middle">products / variants</text>
+  <path class="flow" d="M500 630 V820"/>
+  <rect class="activity" x="820" y="560" width="215" height="70" rx="15"/>
+  <text class="name" x="927" y="587" text-anchor="middle">Manage Inventory</text>
+  <text class="text" x="927" y="610" text-anchor="middle">stock / warehouse / barcode</text>
+  <path class="flow" d="M927 630 V690"/>
+  <rect class="activity" x="820" y="690" width="215" height="70" rx="15"/>
+  <text class="name" x="927" y="717" text-anchor="middle">Adjust / Transfer Stock</text>
+  <text class="text" x="927" y="740" text-anchor="middle">batch / serial tracking</text>
+
+  <rect class="activity" x="1160" y="560" width="215" height="70" rx="15"/>
+  <text class="name" x="1267" y="587" text-anchor="middle">Process Orders / PO</text>
+  <text class="text" x="1267" y="610" text-anchor="middle">sales and receiving</text>
+  <path class="flow" d="M1267 630 V690"/>
+  <rect class="activity" x="1160" y="690" width="215" height="70" rx="15"/>
+  <text class="name" x="1267" y="717" text-anchor="middle">Approve / Fulfill</text>
+  <text class="text" x="1267" y="740" text-anchor="middle">returns / customers</text>
+
+  <rect class="activity" x="1435" y="560" width="215" height="70" rx="15"/>
+  <text class="name" x="1542" y="587" text-anchor="middle">Run Production</text>
+  <text class="text" x="1542" y="610" text-anchor="middle">work order / BOM</text>
+  <path class="flow" d="M1542 630 V690"/>
+  <rect class="activity" x="1435" y="690" width="215" height="70" rx="15"/>
+  <text class="name" x="1542" y="717" text-anchor="middle">Consume / Produce</text>
+  <text class="text" x="1542" y="740" text-anchor="middle">finished goods</text>
+
+  <rect class="activity" x="400" y="690" width="200" height="70" rx="15"/>
+  <text class="name" x="500" y="717" text-anchor="middle">Build Reports</text>
+  <text class="text" x="500" y="740" text-anchor="middle">filter / export CSV</text>
+  <path class="flow" d="M902 495 H365 V670 H500 V690"/>
+  <text class="guard" x="375" y="660">Reports / Admin</text>
+
+  <!-- database and queue merge -->
+  <line class="fork" x1="390" y1="820" x2="1510" y2="820"/>
+  <path class="flow" d="M500 760 V820"/>
+  <path class="flow" d="M927 760 V820"/>
+  <path class="flow" d="M1267 760 V820"/>
+  <path class="flow" d="M1542 760 V820"/>
+  <path class="flow" d="M927 820 V850"/>
+
+  <rect class="activity" x="820" y="850" width="215" height="70" rx="15"/>
+  <text class="name" x="927" y="877" text-anchor="middle">Persist Changes</text>
+  <text class="text" x="927" y="900" text-anchor="middle">transactions / audit log</text>
+  <rect class="activity" x="1160" y="850" width="215" height="70" rx="15"/>
+  <text class="name" x="1267" y="877" text-anchor="middle">Queue Jobs</text>
+  <text class="text" x="1267" y="900" text-anchor="middle">email / webhook delivery</text>
+  <path class="flow" d="M1267 820 V850"/>
+
+  <path class="flow" d="M1035 885 H1160"/>
+  <path class="flow" d="M1375 885 H1510"/>
+  <rect class="activity" x="1510" y="850" width="215" height="70" rx="15"/>
+  <text class="name" x="1617" y="877" text-anchor="middle">Send Notifications</text>
+  <text class="text" x="1617" y="900" text-anchor="middle">SMTP / external webhooks</text>
+
+  <!-- logout and end -->
+  <path class="flow" d="M1617 920 V980 H927 V1010"/>
+  <rect class="activity" x="820" y="1010" width="215" height="70" rx="15"/>
+  <text class="name" x="927" y="1037" text-anchor="middle">Update Dashboard</text>
+  <text class="text" x="927" y="1060" text-anchor="middle">latest stock / activity</text>
+  <path class="flow" d="M820 1045 H232 V1110"/>
+  <rect class="activity" x="125" y="1110" width="215" height="62" rx="15"/>
+  <text class="name" x="232" y="1136" text-anchor="middle">Review Result</text>
+  <text class="text" x="232" y="1157" text-anchor="middle">continue or log out</text>
+  <path class="flow" d="M340 1141 H470"/>
+  <rect class="activity" x="470" y="1110" width="215" height="62" rx="15"/>
+  <text class="name" x="577" y="1136" text-anchor="middle">End Session</text>
+  <text class="text" x="577" y="1157" text-anchor="middle">logout / token revoke</text>
+  <path class="flow" d="M685 1141 H927 V1190"/>
+  <circle cx="927" cy="1210" r="13" fill="#fff" stroke="#222" stroke-width="3"/>
+  <circle cx="927" cy="1210" r="7" fill="#222"/>
+
+  <text class="note" x="55" y="1420">Legend: rounded rectangles are activities; diamonds are decisions; thick bars represent fork/join synchronization; black circles are start/end nodes.</text>
+  <text class="note" x="55" y="1448">Coverage: authentication, catalog, inventory, warehouses, orders, purchasing, production, reports, persistence, queue processing, and integrations.</text>
+</svg>

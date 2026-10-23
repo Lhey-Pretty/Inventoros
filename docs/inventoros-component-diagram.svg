@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Inventoros Component Diagram</title>
+  <desc id="desc">UML component diagram showing the major software components and dependencies of the Inventoros inventory management system.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L11,4 L0,8" fill="none" stroke="#444" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .title { font: 700 32px Arial, sans-serif; fill: #222; }
+      .subtitle { font: italic 17px Arial, sans-serif; fill: #444; }
+      .system { fill: #fffef0; stroke: #555; stroke-width: 2.5; }
+      .component { fill: #fff; stroke: #444; stroke-width: 2; }
+      .external { fill: #fafafa; stroke: #444; stroke-width: 2; }
+      .header { font: 700 21px Arial, sans-serif; fill: #222; }
+      .name { font: 700 18px Arial, sans-serif; fill: #222; }
+      .text { font: 400 16px Arial, sans-serif; fill: #222; }
+      .small { font: 400 14px Arial, sans-serif; fill: #444; }
+      .dependency { fill: none; stroke: #555; stroke-width: 2; marker-end: url(#arrow); }
+      .interface { fill: #fff; stroke: #555; stroke-width: 2; }
+      .provided { fill: none; stroke: #555; stroke-width: 2; }
+      .lollipop { fill: #fff; stroke: #555; stroke-width: 2.5; }
+      .interface-line { fill: none; stroke: #555; stroke-width: 2; }
+      .note { font: italic 15px Arial, sans-serif; fill: #555; }
+    </style>
+  </defs>
+  <rect width="1800" height="1200" fill="#fff"/>
+  <text class="title" x="70" y="55">Component Diagram</text>
+  <text class="subtitle" x="70" y="86">Describes how the Inventoros inventory management system is split into software components and their dependencies.</text>
+  <text class="subtitle" x="70" y="112">Components expose interfaces for web requests, business operations, persistence, asynchronous jobs, and integrations.</text>
+
+  <rect class="system" x="210" y="155" width="1270" height="870" rx="4"/>
+  <rect x="210" y="155" width="1270" height="58" fill="#f7f6d8" stroke="#555" stroke-width="2.5"/>
+  <text class="header" x="845" y="192" text-anchor="middle">Inventoros System</text>
+
+  <!-- External clients and providers -->
+  <rect class="external" x="35" y="260" width="145" height="82"/>
+  <text class="name" x="107" y="292" text-anchor="middle">Browser</text>
+  <text class="small" x="107" y="318" text-anchor="middle">Vue / Inertia UI</text>
+  <rect class="external" x="35" y="515" width="145" height="82"/>
+  <text class="name" x="107" y="547" text-anchor="middle">API Client</text>
+  <text class="small" x="107" y="573" text-anchor="middle">REST / GraphQL</text>
+  <rect class="external" x="1550" y="270" width="205" height="82"/>
+  <text class="name" x="1652" y="302" text-anchor="middle">SMTP / Mailpit</text>
+  <text class="small" x="1652" y="328" text-anchor="middle">email provider</text>
+  <rect class="external" x="1550" y="550" width="205" height="82"/>
+  <text class="name" x="1652" y="582" text-anchor="middle">External Systems</text>
+  <text class="small" x="1652" y="608" text-anchor="middle">webhook subscribers</text>
+
+  <!-- Components -->
+  <g>
+    <rect class="component" x="280" y="260" width="270" height="150"/>
+    <path d="M520 275 h18 v18 h-18 z M514 281 h18 v18 h-18 z" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text class="name" x="415" y="305" text-anchor="middle">Presentation</text>
+    <text class="text" x="305" y="338">• Vue 3 pages / components</text>
+    <text class="text" x="305" y="365">• Inertia web routes</text>
+    <text class="text" x="305" y="392">• form and dashboard UI</text>
+  </g>
+  <g>
+    <rect class="component" x="610" y="260" width="270" height="150"/>
+    <path d="M850 275 h18 v18 h-18 z M844 281 h18 v18 h-18 z" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text class="name" x="745" y="305" text-anchor="middle">API Layer</text>
+    <text class="text" x="635" y="338">• REST controllers</text>
+    <text class="text" x="635" y="365">• GraphQL queries/mutations</text>
+    <text class="text" x="635" y="392">• Sanctum authentication</text>
+  </g>
+  <g>
+    <rect class="component" x="940" y="260" width="270" height="150"/>
+    <path d="M1180 275 h18 v18 h-18 z M1174 281 h18 v18 h-18 z" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text class="name" x="1075" y="305" text-anchor="middle">Inventory Services</text>
+    <text class="text" x="965" y="338">• ProductService</text>
+    <text class="text" x="965" y="365">• stock / warehouse operations</text>
+    <text class="text" x="965" y="392">• barcode and adjustments</text>
+  </g>
+  <g>
+    <rect class="component" x="1270" y="260" width="165" height="150"/>
+    <path d="M1405 275 h18 v18 h-18 z M1399 281 h18 v18 h-18 z" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text class="name" x="1352" y="305" text-anchor="middle">Sales</text>
+    <text class="text" x="1292" y="338">• OrderService</text>
+    <text class="text" x="1292" y="365">• orders / returns</text>
+    <text class="text" x="1292" y="392">• purchasing</text>
+  </g>
+
+  <g>
+    <rect class="component" x="280" y="515" width="270" height="150"/>
+    <path d="M520 530 h18 v18 h-18 z M514 536 h18 v18 h-18 z" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text class="name" x="415" y="560" text-anchor="middle">Authentication &amp; Admin</text>
+    <text class="text" x="305" y="593">• users and roles</text>
+    <text class="text" x="305" y="620">• permissions</text>
+    <text class="text" x="305" y="647">• organization settings</text>
+  </g>
+  <g>
+    <rect class="component" x="610" y="515" width="270" height="150"/>
+    <path d="M850 530 h18 v18 h-18 z M844 536 h18 v18 h-18 z" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text class="name" x="745" y="560" text-anchor="middle">Production</text>
+    <text class="text" x="635" y="593">• work orders</text>
+    <text class="text" x="635" y="620">• assemblies / BOM</text>
+    <text class="text" x="635" y="647">• component consumption</text>
+  </g>
+  <g>
+    <rect class="component" x="940" y="515" width="270" height="150"/>
+    <path d="M1180 530 h18 v18 h-18 z M1174 536 h18 v18 h-18 z" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text class="name" x="1075" y="560" text-anchor="middle">Persistence</text>
+    <text class="text" x="965" y="593">• Eloquent models</text>
+    <text class="text" x="965" y="620">• migrations / transactions</text>
+    <text class="text" x="965" y="647">• SQLite / MySQL / PostgreSQL</text>
+  </g>
+  <g>
+    <rect class="component" x="1270" y="515" width="165" height="150"/>
+    <path d="M1405 530 h18 v18 h-18 z M1399 536 h18 v18 h-18 z" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text class="name" x="1352" y="560" text-anchor="middle">Events</text>
+    <text class="text" x="1292" y="593">• notifications</text>
+    <text class="text" x="1292" y="620">• activity logs</text>
+    <text class="text" x="1292" y="647">• observers / hooks</text>
+  </g>
+
+  <g>
+    <rect class="component" x="610" y="795" width="270" height="150"/>
+    <path d="M850 810 h18 v18 h-18 z M844 816 h18 v18 h-18 z" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text class="name" x="745" y="840" text-anchor="middle">Async Processing</text>
+    <text class="text" x="635" y="873">• database / Redis queue</text>
+    <text class="text" x="635" y="900">• email jobs</text>
+    <text class="text" x="635" y="927">• webhook delivery jobs</text>
+  </g>
+  <g>
+    <rect class="component" x="940" y="795" width="270" height="150"/>
+    <path d="M1180 810 h18 v18 h-18 z M1174 816 h18 v18 h-18 z" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text class="name" x="1075" y="840" text-anchor="middle">Integrations</text>
+    <text class="text" x="965" y="873">• WebhookService</text>
+    <text class="text" x="965" y="900">• signed event payloads</text>
+    <text class="text" x="965" y="927">• mail notifications</text>
+  </g>
+
+  <!-- UML provided/required interfaces -->
+  <line class="interface-line" x1="180" y1="301" x2="210" y2="301"/>
+  <circle class="lollipop" cx="210" cy="301" r="9"/>
+  <text class="small" x="210" y="280" text-anchor="middle">web</text>
+
+  <line class="interface-line" x1="180" y1="556" x2="210" y2="556"/>
+  <circle class="lollipop" cx="210" cy="556" r="9"/>
+  <text class="small" x="210" y="535" text-anchor="middle">API</text>
+
+  <line class="interface-line" x1="550" y1="335" x2="575" y2="335"/>
+  <circle class="lollipop" cx="575" cy="335" r="9"/>
+  <text class="small" x="575" y="314" text-anchor="middle">request</text>
+
+  <line class="interface-line" x1="880" y1="335" x2="905" y2="335"/>
+  <circle class="lollipop" cx="905" cy="335" r="9"/>
+  <text class="small" x="905" y="314" text-anchor="middle">service</text>
+
+  <line class="interface-line" x1="1075" y1="410" x2="1075" y2="435"/>
+  <circle class="lollipop" cx="1075" cy="435" r="9"/>
+  <text class="small" x="1100" y="439">repository</text>
+
+  <line class="interface-line" x1="1075" y1="665" x2="1075" y2="690"/>
+  <circle class="lollipop" cx="1075" cy="690" r="9"/>
+  <text class="small" x="1100" y="695">data store</text>
+
+  <line class="interface-line" x1="1210" y1="590" x2="1235" y2="590"/>
+  <circle class="lollipop" cx="1235" cy="590" r="9"/>
+  <text class="small" x="1235" y="568" text-anchor="middle">events</text>
+
+  <line class="interface-line" x1="745" y1="795" x2="745" y2="770"/>
+  <circle class="lollipop" cx="745" cy="770" r="9"/>
+  <text class="small" x="770" y="775">queue interface</text>
+
+  <line class="interface-line" x1="1210" y1="870" x2="1235" y2="870"/>
+  <circle class="lollipop" cx="1235" cy="870" r="9"/>
+  <text class="small" x="1235" y="848" text-anchor="middle">mail interface</text>
+
+  <line class="interface-line" x1="1210" y1="915" x2="1235" y2="915"/>
+  <circle class="lollipop" cx="1235" cy="915" r="9"/>
+  <text class="small" x="1235" y="940" text-anchor="middle">webhook interface</text>
+
+  <!-- Dependencies -->
+  <path class="dependency" d="M180 301 H280"/>
+  <path class="dependency" d="M180 556 H610"/>
+  <path class="dependency" d="M550 335 H610"/>
+  <path class="dependency" d="M880 335 H940"/>
+  <path class="dependency" d="M1075 410 V515"/>
+  <path class="dependency" d="M745 410 V515"/>
+  <path class="dependency" d="M550 590 H610"/>
+  <path class="dependency" d="M880 590 H940"/>
+  <path class="dependency" d="M1210 590 H1270"/>
+  <path class="dependency" d="M1075 690 V795"/>
+  <path class="dependency" d="M1352 665 V735 H1075 V795"/>
+  <path class="dependency" d="M880 870 H940"/>
+  <path class="dependency" d="M1235 870 H1510 V311 H1550"/>
+  <path class="dependency" d="M1235 915 H1475 V591 H1550"/>
+
+  <!-- Interface labels -->
+  <text class="small" x="210" y="289">Web UI</text>
+  <text class="small" x="390" y="540">Auth API</text>
+  <text class="small" x="558" y="322">requests</text>
+  <text class="small" x="890" y="322">business operations</text>
+  <text class="small" x="1088" y="478">repositories</text>
+  <text class="small" x="755" y="478">production data</text>
+  <text class="small" x="1220" y="578">domain events</text>
+  <text class="small" x="1225" y="857">queued jobs</text>
+  <text class="small" x="1370" y="300">SMTP</text>
+  <text class="small" x="1320" y="580">HTTP webhooks</text>
+
+  <text class="note" x="70" y="1090">Solid arrows indicate a dependency or request flow. Component symbols identify deployable or replaceable software units.</text>
+  <text class="note" x="70" y="1117">Code references include Vue/Inertia, API controllers, GraphQL types, ProductService, OrderService, Eloquent models, queue jobs, and WebhookService.</text>
+</svg>

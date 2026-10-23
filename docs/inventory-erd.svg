@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="1320" viewBox="0 0 1800 1320">
+  <title>Inventoros Inventory Management ERD</title>
+  <desc>Entity relationship diagram based on the database migrations in Inventoros. Framework tables are omitted.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 26px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 13px Arial, sans-serif; fill: #475569; }
+      .entity { fill: #ffffff; stroke: #334155; stroke-width: 1.5; rx: 7; }
+      .head { fill: #1e3a8a; }
+      .head-alt { fill: #0f766e; }
+      .head-sales { fill: #9a3412; }
+      .head-admin { fill: #6b21a8; }
+      .name { font: 700 14px Arial, sans-serif; fill: #ffffff; }
+      .field { font: 12px Consolas, monospace; fill: #1e293b; }
+      .key { font-weight: 700; fill: #1d4ed8; }
+      .relation { stroke: #64748b; stroke-width: 1.4; fill: none; marker-end: url(#arrow); opacity: .85; }
+      .legend { font: 12px Arial, sans-serif; fill: #475569; }
+      .note { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1; rx: 6; }
+    </style>
+  </defs>
+  <rect class="bg" width="1800" height="1320"/>
+  <text class="title" x="40" y="42">Inventoros Inventory Management — Entity Relationship Diagram</text>
+  <text class="subtitle" x="40" y="66">Generated from database migrations • PK = primary key • FK = foreign key • nullable fields are marked with ?</text>
+
+  <!-- Relationships are drawn behind entities. -->
+  <g class="relations">
+    <path class="relation" d="M180 210 L180 160"/>
+    <path class="relation" d="M180 210 L450 210"/>
+    <path class="relation" d="M180 210 L720 210"/>
+    <path class="relation" d="M180 210 L1010 210"/>
+    <path class="relation" d="M180 210 L1300 210"/>
+    <path class="relation" d="M180 210 L1570 210"/>
+    <path class="relation" d="M180 210 L180 430"/>
+    <path class="relation" d="M180 210 L450 430"/>
+    <path class="relation" d="M180 210 L720 430"/>
+    <path class="relation" d="M180 210 L1010 430"/>
+    <path class="relation" d="M180 210 L1300 430"/>
+    <path class="relation" d="M180 210 L1570 430"/>
+    <path class="relation" d="M180 210 L180 700"/>
+    <path class="relation" d="M180 210 L450 700"/>
+    <path class="relation" d="M180 210 L720 700"/>
+    <path class="relation" d="M180 210 L1010 700"/>
+    <path class="relation" d="M180 210 L1300 700"/>
+    <path class="relation" d="M180 210 L1570 700"/>
+    <path class="relation" d="M450 360 L450 430"/>
+    <path class="relation" d="M720 360 L720 430"/>
+    <path class="relation" d="M1010 360 L1010 430"/>
+    <path class="relation" d="M1300 360 L1300 430"/>
+    <path class="relation" d="M1570 360 L1570 430"/>
+    <path class="relation" d="M450 580 L450 700"/>
+    <path class="relation" d="M720 580 L720 700"/>
+    <path class="relation" d="M1010 580 L1010 700"/>
+    <path class="relation" d="M1300 580 L1300 700"/>
+    <path class="relation" d="M1570 580 L1570 700"/>
+    <path class="relation" d="M450 850 L450 970"/>
+    <path class="relation" d="M720 850 L720 970"/>
+    <path class="relation" d="M1010 850 L1010 970"/>
+    <path class="relation" d="M1300 850 L1300 970"/>
+    <path class="relation" d="M1570 850 L1570 970"/>
+    <path class="relation" d="M720 1110 L1010 1110"/>
+    <path class="relation" d="M1010 1110 L1300 1110"/>
+    <path class="relation" d="M1300 1110 L1570 1110"/>
+  </g>
+
+  <!-- Organization and identity -->
+  <g transform="translate(40 100)">
+    <rect class="entity" width="280" height="110"/><rect class="head" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">organizations</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">name</text>
+    <text class="field" x="12" y="86">slug, currency, timezone</text><text class="field" x="12" y="102">address fields, timestamps</text>
+  </g>
+  <g transform="translate(340 100)">
+    <rect class="entity" width="280" height="110"/><rect class="head-admin" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">users</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK? organization_id</text>
+    <text class="field" x="12" y="86">name, email, password</text><text class="field" x="12" y="102">2FA, preferences, timestamps</text>
+  </g>
+  <g transform="translate(640 100)">
+    <rect class="entity" width="280" height="110"/><rect class="head-admin" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">roles</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK? organization_id</text>
+    <text class="field" x="12" y="86">name, slug, description</text><text class="field" x="12" y="102">role_user, role_permission_set</text>
+  </g>
+  <g transform="translate(940 100)">
+    <rect class="entity" width="280" height="110"/><rect class="head-alt" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">warehouses</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id</text>
+    <text class="field" x="12" y="86">name, code, address</text><text class="field" x="12" y="102">is_default, is_active</text>
+  </g>
+  <g transform="translate(1240 100)">
+    <rect class="entity" width="280" height="110"/><rect class="head-admin" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">permission_sets</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">name, slug</text>
+    <text class="field" x="12" y="86">permissions (json)</text><text class="field" x="12" y="102">role_permission_set pivot</text>
+  </g>
+  <g transform="translate(1540 100)">
+    <rect class="entity" width="220" height="110"/><rect class="head-admin" width="220" height="30" rx="7"/>
+    <text class="name" x="12" y="20">customers</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id</text>
+    <text class="field" x="12" y="86">name, email, phone</text><text class="field" x="12" y="102">address, notes</text>
+  </g>
+
+  <!-- Catalog -->
+  <g transform="translate(40 300)">
+    <rect class="entity" width="280" height="140"/><rect class="head" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">products</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id</text>
+    <text class="field" x="12" y="86">FK? category_id, location_id</text><text class="field" x="12" y="104">sku, name, type, barcode</text>
+    <text class="field" x="12" y="122">price, cost, stock, tracking_type</text>
+  </g>
+  <g transform="translate(340 300)">
+    <rect class="entity" width="280" height="140"/><rect class="head" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">product_categories</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id</text>
+    <text class="field" x="12" y="86">FK? parent_id</text><text class="field" x="12" y="104">name, slug, description</text>
+    <text class="field" x="12" y="122">is_active</text>
+  </g>
+  <g transform="translate(640 300)">
+    <rect class="entity" width="280" height="140"/><rect class="head" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">product_locations</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id</text>
+    <text class="field" x="12" y="86">FK? warehouse_id</text><text class="field" x="12" y="104">name, code, description</text>
+    <text class="field" x="12" y="122">is_active</text>
+  </g>
+  <g transform="translate(940 300)">
+    <rect class="entity" width="280" height="140"/><rect class="head-alt" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">product_variants</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK product_id</text>
+    <text class="field" x="12" y="86">sku, name, price, cost</text><text class="field" x="12" y="104">option_values (json)</text>
+    <text class="field" x="12" y="122">stock, is_active</text>
+  </g>
+  <g transform="translate(1240 300)">
+    <rect class="entity" width="280" height="140"/><rect class="head-alt" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">product_location_stocks</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK product_id</text>
+    <text class="field" x="12" y="86">FK product_location_id</text><text class="field" x="12" y="104">quantity, reserved_quantity</text>
+    <text class="field" x="12" y="122">reorder_level, timestamps</text>
+  </g>
+  <g transform="translate(1540 300)">
+    <rect class="entity" width="220" height="140"/><rect class="head-alt" width="220" height="30" rx="7"/>
+    <text class="name" x="12" y="20">product_options</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK product_id</text>
+    <text class="field" x="12" y="86">name, values (json)</text><text class="field" x="12" y="104">sort_order</text><text class="field" x="12" y="122">timestamps</text>
+  </g>
+
+  <!-- Sales and purchasing -->
+  <g transform="translate(40 530)">
+    <rect class="entity" width="280" height="140"/><rect class="head-sales" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">orders</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id</text>
+    <text class="field" x="12" y="86">FK? customer_id, warehouse_id</text><text class="field" x="12" y="104">order_number, status</text>
+    <text class="field" x="12" y="122">totals, approval fields</text>
+  </g>
+  <g transform="translate(340 530)">
+    <rect class="entity" width="280" height="140"/><rect class="head-sales" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">order_items</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK order_id</text>
+    <text class="field" x="12" y="86">FK? product_id, variant_id</text><text class="field" x="12" y="104">name, sku, quantity</text>
+    <text class="field" x="12" y="122">unit_price, discount, tax</text>
+  </g>
+  <g transform="translate(640 530)">
+    <rect class="entity" width="280" height="140"/><rect class="head-alt" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">suppliers</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id</text>
+    <text class="field" x="12" y="86">name, email, phone</text><text class="field" x="12" y="104">address, contact details</text>
+    <text class="field" x="12" y="122">is_active</text>
+  </g>
+  <g transform="translate(940 530)">
+    <rect class="entity" width="280" height="140"/><rect class="head-alt" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">purchase_orders</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id, supplier_id</text>
+    <text class="field" x="12" y="86">FK? warehouse_id</text><text class="field" x="12" y="104">purchase_order_number, status</text>
+    <text class="field" x="12" y="122">totals, expected_at</text>
+  </g>
+  <g transform="translate(1240 530)">
+    <rect class="entity" width="280" height="140"/><rect class="head-alt" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">purchase_order_items</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK purchase_order_id</text>
+    <text class="field" x="12" y="86">FK product_id</text><text class="field" x="12" y="104">quantity, received_quantity</text>
+    <text class="field" x="12" y="122">unit_cost, total</text>
+  </g>
+  <g transform="translate(1540 530)">
+    <rect class="entity" width="220" height="140"/><rect class="head-sales" width="220" height="30" rx="7"/>
+    <text class="name" x="12" y="20">return_orders</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id</text>
+    <text class="field" x="12" y="86">FK? order_id, customer_id</text><text class="field" x="12" y="104">return_number, status</text>
+    <text class="field" x="12" y="122">reason, totals</text>
+  </g>
+
+  <!-- Stock, assembly, and auditing -->
+  <g transform="translate(40 760)">
+    <rect class="entity" width="280" height="140"/><rect class="head-alt" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">stock_adjustments</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id, product_id</text>
+    <text class="field" x="12" y="86">FK user_id, location_id?</text><text class="field" x="12" y="104">quantity, type, reason</text>
+    <text class="field" x="12" y="122">variant_id?, batch_id?</text>
+  </g>
+  <g transform="translate(340 760)">
+    <rect class="entity" width="280" height="140"/><rect class="head-alt" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">stock_transfers</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id</text>
+    <text class="field" x="12" y="86">FK from/to warehouse?</text><text class="field" x="12" y="104">from/to location, status</text>
+    <text class="field" x="12" y="122">shipping and tracking fields</text>
+  </g>
+  <g transform="translate(640 760)">
+    <rect class="entity" width="280" height="140"/><rect class="head-alt" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">product_batches</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK product_id</text>
+    <text class="field" x="12" y="86">FK? warehouse_id, location_id</text><text class="field" x="12" y="104">batch_number, quantity</text>
+    <text class="field" x="12" y="122">expiry_date, received_at</text>
+  </g>
+  <g transform="translate(940 760)">
+    <rect class="entity" width="280" height="140"/><rect class="head-alt" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">product_serials</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK product_id</text>
+    <text class="field" x="12" y="86">FK? batch_id, order_item_id</text><text class="field" x="12" y="104">serial_number, status</text>
+    <text class="field" x="12" y="122">sold_at, warranty_until</text>
+  </g>
+  <g transform="translate(1240 760)">
+    <rect class="entity" width="280" height="140"/><rect class="head-alt" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">work_orders</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id, product_id</text>
+    <text class="field" x="12" y="86">FK created_by, warehouse_id?</text><text class="field" x="12" y="104">work_order_number, status</text>
+    <text class="field" x="12" y="122">quantity, quantity_produced</text>
+  </g>
+  <g transform="translate(1540 760)">
+    <rect class="entity" width="220" height="140"/><rect class="head-alt" width="220" height="30" rx="7"/>
+    <text class="name" x="12" y="20">product_components</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK parent_product_id</text>
+    <text class="field" x="12" y="86">FK component_product_id</text><text class="field" x="12" y="104">quantity, sort_order</text>
+    <text class="field" x="12" y="122">notes</text>
+  </g>
+
+  <!-- Supporting and integration entities -->
+  <g transform="translate(40 990)">
+    <rect class="entity" width="280" height="140"/><rect class="head-admin" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">stock_audits</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id, user_id</text>
+    <text class="field" x="12" y="86">FK location_id?</text><text class="field" x="12" y="104">audit_number, status</text>
+    <text class="field" x="12" y="122">started_at, completed_at</text>
+  </g>
+  <g transform="translate(340 990)">
+    <rect class="entity" width="280" height="140"/><rect class="head-admin" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">stock_audit_items</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK stock_audit_id, product_id</text>
+    <text class="field" x="12" y="86">FK? variant_id, batch_id</text><text class="field" x="12" y="104">expected_quantity</text>
+    <text class="field" x="12" y="122">counted_quantity, variance</text>
+  </g>
+  <g transform="translate(640 990)">
+    <rect class="entity" width="280" height="140"/><rect class="head-admin" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">activity_logs</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id, user_id?</text>
+    <text class="field" x="12" y="86">subject_type, subject_id</text><text class="field" x="12" y="104">event, description</text>
+    <text class="field" x="12" y="122">properties (json)</text>
+  </g>
+  <g transform="translate(940 990)">
+    <rect class="entity" width="280" height="140"/><rect class="head-admin" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">webhooks</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id</text>
+    <text class="field" x="12" y="86">url, secret, events (json)</text><text class="field" x="12" y="104">is_active</text>
+    <text class="field" x="12" y="122">webhook_deliveries</text>
+  </g>
+  <g transform="translate(1240 990)">
+    <rect class="entity" width="280" height="140"/><rect class="head-admin" width="280" height="30" rx="7"/>
+    <text class="name" x="12" y="20">webhook_deliveries</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK webhook_id</text>
+    <text class="field" x="12" y="86">FK? organization_id</text><text class="field" x="12" y="104">event, payload (json)</text>
+    <text class="field" x="12" y="122">status, attempts, response</text>
+  </g>
+  <g transform="translate(1540 990)">
+    <rect class="entity" width="220" height="140"/><rect class="head-admin" width="220" height="30" rx="7"/>
+    <text class="name" x="12" y="20">settings</text>
+    <text class="field key" x="12" y="50">PK id</text><text class="field" x="12" y="68">FK organization_id?</text>
+    <text class="field" x="12" y="86">key, value</text><text class="field" x="12" y="104">group, type</text><text class="field" x="12" y="122">is_public</text>
+  </g>
+
+  <g transform="translate(40 1190)">
+    <rect class="note" width="1720" height="76"/>
+    <text class="legend" x="16" y="24">Scope: business/domain tables from database/migrations are represented. Laravel infrastructure tables (cache, jobs, sessions, password_reset_tokens, personal_access_tokens, notifications)</text>
+    <text class="legend" x="16" y="44">and smaller configuration/log tables are intentionally omitted for readability. Relationship lines show the primary domain links; pivot tables are shown in the relevant entity fields.</text>
+    <text class="legend" x="16" y="64">Import tip: in draw.io use File → Import From → Device and select this SVG, or drag the SVG onto the canvas.</text>
+  </g>
+</svg>

@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1250" viewBox="0 0 1900 1250" role="img" aria-labelledby="title desc">
+  <title id="title">Inventoros SysML Requirement Diagram</title>
+  <desc id="desc">SysML-style requirement diagram mapping Inventoros system requirements to software components and verification methods.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L11,4 L0,8" fill="none" stroke="#555" stroke-width="1.5"/>
+    </marker>
+    <marker id="openArrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8" fill="none" stroke="#555" stroke-width="1.5" fill-opacity="0"/>
+    </marker>
+    <style>
+      .title { font: 700 32px Arial, sans-serif; fill: #222; }
+      .subtitle { font: italic 17px Arial, sans-serif; fill: #444; }
+      .system { fill: #fffef0; stroke: #555; stroke-width: 2.5; }
+      .req { fill: #fff8d9; stroke: #555; stroke-width: 2; }
+      .component { fill: #eaf3ff; stroke: #416b94; stroke-width: 2; }
+      .test { fill: #f0f0f0; stroke: #555; stroke-width: 2; }
+      .header { font: 700 20px Arial, sans-serif; fill: #222; }
+      .req-title { font: 700 17px Arial, sans-serif; fill: #222; }
+      .text { font: 400 15px Arial, sans-serif; fill: #222; }
+      .small { font: 400 13px Arial, sans-serif; fill: #444; }
+      .relation { fill: none; stroke: #555; stroke-width: 1.8; marker-end: url(#openArrow); }
+      .satisfy { fill: none; stroke: #245f9e; stroke-width: 2; stroke-dasharray: 9 6; marker-end: url(#arrow); }
+      .verify { fill: none; stroke: #6b4f9b; stroke-width: 2; stroke-dasharray: 3 5; marker-end: url(#arrow); }
+      .label-bg { fill: #fff; opacity: .9; }
+      .note { font: italic 14px Arial, sans-serif; fill: #555; }
+    </style>
+  </defs>
+  <rect width="1900" height="1250" fill="#fff"/>
+  <text class="title" x="60" y="55">SysML Requirement Diagram</text>
+  <text class="subtitle" x="60" y="85">Maps Inventoros system requirements to software components and verification methods.</text>
+  <text class="subtitle" x="60" y="110">Requirement IDs provide traceability from the client specification to the implemented system.</text>
+
+  <rect class="system" x="330" y="150" width="1230" height="900" rx="5"/>
+  <rect x="330" y="150" width="1230" height="56" fill="#f7f6d8" stroke="#555" stroke-width="2.5"/>
+  <text class="header" x="945" y="186" text-anchor="middle">Inventoros Inventory and Warehouse Management System</text>
+
+  <!-- Top-level and derived requirements -->
+  <g>
+    <rect class="req" x="390" y="245" width="300" height="140"/>
+    <text class="req-title" x="410" y="275">&lt;&lt;requirement&gt;&gt;</text>
+    <text class="text" x="410" y="300">REQ-001: Inventory control</text>
+    <text class="text" x="410" y="328">The system shall maintain</text>
+    <text class="text" x="410" y="350">accurate stock visibility.</text>
+    <text class="small" x="410" y="374">risk: stock discrepancy minimized</text>
+  </g>
+  <g>
+    <rect class="req" x="760" y="245" width="300" height="140"/>
+    <text class="req-title" x="780" y="275">&lt;&lt;requirement&gt;&gt;</text>
+    <text class="text" x="780" y="300">REQ-002: Secure access</text>
+    <text class="text" x="780" y="328">The system shall enforce</text>
+    <text class="text" x="780" y="350">authenticated role-based access.</text>
+    <text class="small" x="780" y="374">TWO-FACTOR authentication supported</text>
+  </g>
+  <g>
+    <rect class="req" x="1130" y="245" width="300" height="140"/>
+    <text class="req-title" x="1150" y="275">&lt;&lt;requirement&gt;&gt;</text>
+    <text class="text" x="1150" y="300">REQ-003: Operational workflow</text>
+    <text class="text" x="1150" y="328">The system shall support</text>
+    <text class="text" x="1150" y="350">orders, purchasing, and production.</text>
+    <text class="small" x="1150" y="374">end-to-end stock movement</text>
+  </g>
+
+  <g>
+    <rect class="req" x="390" y="485" width="300" height="140"/>
+    <text class="req-title" x="410" y="515">&lt;&lt;requirement&gt;&gt;</text>
+    <text class="text" x="410" y="540">REQ-001.1: Stock tracking</text>
+    <text class="text" x="410" y="568">Track stock by warehouse,</text>
+    <text class="text" x="410" y="590">location, batch, and serial.</text>
+    <text class="small" x="410" y="614">traceability preserved</text>
+  </g>
+  <g>
+    <rect class="req" x="760" y="485" width="300" height="140"/>
+    <text class="req-title" x="780" y="515">&lt;&lt;requirement&gt;&gt;</text>
+    <text class="text" x="780" y="540">REQ-002.1: Secure access</text>
+    <text class="text" x="780" y="568">Enforce roles, permissions,</text>
+    <text class="text" x="780" y="590">and organization-level access.</text>
+    <text class="small" x="780" y="614">unauthorized actions denied</text>
+  </g>
+  <g>
+    <rect class="req" x="1130" y="485" width="300" height="140"/>
+    <text class="req-title" x="1150" y="515">&lt;&lt;requirement&gt;&gt;</text>
+    <text class="text" x="1150" y="540">REQ-003.1: Order lifecycle</text>
+    <text class="text" x="1150" y="568">Support approval, fulfillment,</text>
+    <text class="text" x="1150" y="590">receiving, and returns.</text>
+    <text class="small" x="1150" y="614">status transitions auditable</text>
+  </g>
+
+  <!-- Implementing components -->
+  <g>
+    <rect class="component" x="390" y="760" width="300" height="145"/>
+    <text class="req-title" x="410" y="795">&lt;&lt;block&gt;&gt; Inventory Services</text>
+    <text class="text" x="410" y="825">ProductService, stock adjustments,</text>
+    <text class="text" x="410" y="850">warehouse locations, batch/serial</text>
+    <text class="text" x="410" y="875">tracking, and barcode operations.</text>
+  </g>
+  <g>
+    <rect class="component" x="760" y="760" width="300" height="145"/>
+    <text class="req-title" x="780" y="795">&lt;&lt;block&gt;&gt; Persistence</text>
+    <text class="text" x="780" y="825">Eloquent models, migrations,</text>
+    <text class="text" x="780" y="850">transactions, authorization, and</text>
+    <text class="text" x="780" y="875">organization scoping.</text>
+  </g>
+  <g>
+    <rect class="component" x="1130" y="760" width="300" height="145"/>
+    <text class="req-title" x="1150" y="795">&lt;&lt;block&gt;&gt; Sales &amp; Production</text>
+    <text class="text" x="1150" y="825">OrderService, purchase orders,</text>
+    <text class="text" x="1150" y="850">returns, work orders, and BOM</text>
+    <text class="text" x="1150" y="875">component consumption.</text>
+  </g>
+
+  <!-- Verification cases -->
+  <g>
+    <rect class="test" x="70" y="770" width="210" height="120"/>
+    <text class="req-title" x="90" y="805">&lt;&lt;testCase&gt;&gt;</text>
+    <text class="text" x="90" y="832">TC-001: Stock accuracy</text>
+    <text class="small" x="90" y="858">Products and stock E2E tests</text>
+    <text class="small" x="90" y="878">verify inventory visibility.</text>
+  </g>
+  <g>
+    <rect class="test" x="70" y="950" width="210" height="120"/>
+    <text class="req-title" x="90" y="985">&lt;&lt;testCase&gt;&gt;</text>
+    <text class="text" x="90" y="1012">TC-002: Access control</text>
+    <text class="small" x="90" y="1038">Auth, permission, and 2FA</text>
+    <text class="small" x="90" y="1058">tests verify secure access.</text>
+  </g>
+  <g>
+    <rect class="test" x="1600" y="770" width="230" height="120"/>
+    <text class="req-title" x="1620" y="805">&lt;&lt;testCase&gt;&gt;</text>
+    <text class="text" x="1620" y="832">TC-003: Workflow tests</text>
+    <text class="small" x="1620" y="858">Orders, purchasing, and</text>
+    <text class="small" x="1620" y="878">production E2E scenarios.</text>
+  </g>
+  <g>
+    <rect class="test" x="1600" y="950" width="230" height="120"/>
+    <text class="req-title" x="1620" y="985">&lt;&lt;testCase&gt;&gt;</text>
+    <text class="text" x="1620" y="1012">TC-004: Integration tests</text>
+    <text class="small" x="1620" y="1038">API, queue, email, and</text>
+    <text class="small" x="1620" y="1058">webhook delivery checks.</text>
+  </g>
+
+  <!-- Relationships -->
+  <path class="relation" d="M540 385 V485"/>
+  <path class="relation" d="M910 385 V485"/>
+  <path class="relation" d="M1280 385 V485"/>
+  <text class="small" x="550" y="440">«deriveReqt»</text>
+  <text class="small" x="920" y="440">«deriveReqt»</text>
+  <text class="small" x="1290" y="440">«deriveReqt»</text>
+
+  <path class="satisfy" d="M540 625 V760"/>
+  <path class="satisfy" d="M910 625 V760"/>
+  <path class="satisfy" d="M1280 625 V760"/>
+  <text class="small" x="550" y="700">«satisfy»</text>
+  <text class="small" x="920" y="700">«satisfy»</text>
+  <text class="small" x="1290" y="700">«satisfy»</text>
+  <path class="satisfy" d="M690 830 H760"/>
+  <text class="small" x="700" y="815">«satisfy»</text>
+
+  <path class="verify" d="M280 830 H390"/>
+  <text class="small" x="292" y="815">«verify»</text>
+  <path class="verify" d="M280 1010 H350 V330 H390"/>
+  <text class="small" x="290" y="970">«verify»</text>
+  <path class="verify" d="M1600 830 H1430"/>
+  <text class="small" x="1460" y="815">«verify»</text>
+  <path class="verify" d="M1600 1010 H1510 V340 H1430"/>
+  <text class="small" x="1515" y="970">«verify»</text>
+
+  <!-- Traceability to cross-cutting requirements -->
+  <path class="relation" d="M910 625 V700 H1075 V760"/>
+  <text class="small" x="940" y="690">«trace»</text>
+  <path class="relation" d="M1280 625 V700 H1430 V760"/>
+  <text class="small" x="1300" y="690">«trace»</text>
+
+  <text class="note" x="60" y="1140">Legend: «deriveReqt» decomposes a requirement; «satisfy» maps a requirement to an implementation block; «verify» links a requirement to a test case; «trace» records supporting relationships.</text>
+  <text class="note" x="60" y="1170">The requirements are derived from Inventoros capabilities: inventory, warehouse control, orders, purchasing, production, access management, and integrations.</text>
+</svg>

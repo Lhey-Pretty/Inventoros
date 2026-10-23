@@ -1,0 +1,300 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Inventory;
+
+use App\Exceptions\InsufficientStockException;
+use App\Models\Auth\Organization;
+use App\Models\User;
+use App\Services\ProductLocationStockService;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Represents a stock adjustment record for a product or variant.
+ *
+ * @property int $id
+ * @property int $organization_id
+ * @property int $product_id
+ * @property int|null $product_variant_id
+ * @property int|null $user_id
+ * @property string $type
+ * @property int $quantity_before
+ * @property int $quantity_after
+ * @property int $adjustment_quantity
+ * @property string|null $reason
+ * @property string|null $notes
+ * @property string|null $reference_type
+ * @property int|null $reference_id
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Organization $organization
+ * @property-read Product $product
+ * @property-read User|null $user
+ * @property-read ProductVariant|null $variant
+ * @property-read Model|null $reference
+ */
+class StockAdjustment extends Model
+{
+    protected $fillable = [
+        'organization_id',
+        'product_id',
+        'product_variant_id',
+        'user_id',
+        'type',
+        'quantity_before',
+        'quantity_after',
+        'adjustment_quantity',
+        'reason',
+        'notes',
+        'reference_type',
+        'reference_id',
+    ];
+
+    protected $casts = [
+        'quantity_before' => 'integer',
+        'quantity_after' => 'integer',
+        'adjustment_quantity' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    /**
+     * Get the organization that owns the stock adjustment.
+     *
+     * @return BelongsTo<Organization, $this>
+     */
+    public function organization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class);
+    }
+
+    /**
+     * Get the product associated with the adjustment.
+     *
+     * @return BelongsTo<Product, $this>
+     */
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
+    }
+
+    /**
+     * Get the user who made the adjustment.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the variant associated with the adjustment.
+     *
+     * @return BelongsTo<ProductVariant, $this>
+     */
+    public function variant(): BelongsTo
+    {
+        return $this->belongsTo(ProductVariant::class, 'product_variant_id');
+    }
+
+    /**
+     * Get the reference model (Order, Purchase, etc.).
+     *
+     * @return MorphTo<Model, $this>
+     */
+    public function reference(): MorphTo
+    {
+        return $this->morphTo();
+    }
+
+    /**
+     * Scope to filter by variant.
+     *
+     * @param  Builder<static>  $query
+     * @param  int  $variantId
+     * @return Builder<static>
+     */
+    public function scopeForVariant($query, $variantId)
+    {
+        return $query->where('product_variant_id', $variantId);
+    }
+
+    /**
+     * Scope to filter by organization.
+     *
+     * @param  Builder<static>  $query
+     * @param  int  $organizationId
+     * @return Builder<static>
+     */
+    public function scopeForOrganization($query, $organizationId)
+    {
+        return $query->where('organization_id', $organizationId);
+    }
+
+    /**
+     * Scope to filter by product.
+     *
+     * @param  Builder<static>  $query
+     * @param  int  $productId
+     * @return Builder<static>
+     */
+    public function scopeForProduct($query, $productId)
+    {
+        return $query->where('product_id', $productId);
+    }
+
+    /**
+     * Scope to filter by type.
+     *
+     * @param  Builder<static>  $query
+     * @param  string  $type
+     * @return Builder<static>
+     */
+    public function scopeOfType($query, $type)
+    {
+        return $query->where('type', $type);
+    }
+
+    /**
+     * Create a stock adjustment and update product stock.
+     *
+     * @return static
+     */
+    public static function adjust(
+        Product $product,
+        int $quantity,
+        string $type,
+        ?string $reason = null,
+        ?string $notes = null,
+        ?Model $reference = null,
+        bool $allowNegative = true,
+        ?User $actor = null,
+        ?int $locationId = null
+    ): self {
+        return DB::transaction(function () use ($product, $quantity, $type, $reason, $notes, $reference, $allowNegative, $actor, $locationId) {
+            // Re-fetch the product with a row lock so concurrent adjustments
+            // serialize on this row; otherwise two callers can both read
+            // the same pre-image, compute different "after" values, and
+            // one update overwrites the other (lost write).
+            $locked = Product::where('id', $product->id)->lockForUpdate()->firstOrFail();
+
+            $quantityBefore = $locked->stock;
+            $quantityAfter = $quantityBefore + $quantity;
+
+            if (! $allowNegative && $quantityAfter < 0) {
+                throw new InsufficientStockException(
+                    'Cannot remove '.abs($quantity)." units; only {$quantityBefore} on hand."
+                );
+            }
+
+            $adjustment = self::create([
+                'organization_id' => $locked->organization_id,
+                'product_id' => $locked->id,
+                // Prefer an explicit actor (system/console callers that run
+                // outside a request) and fall back to the authenticated user.
+                'user_id' => $actor?->id ?? auth()->id(),
+                'type' => $type,
+                'quantity_before' => $quantityBefore,
+                'quantity_after' => $quantityAfter,
+                'adjustment_quantity' => $quantity,
+                'reason' => $reason,
+                'notes' => $notes,
+                'reference_type' => $reference ? get_class($reference) : null,
+                'reference_id' => $reference?->id,
+            ]);
+
+            // When the adjustment names a location, mirror the delta into that
+            // location bin so the per-location breakdown stays in step with the
+            // total. Done BEFORE updating the total so that lazily seeding an
+            // unbinned product reads its pre-adjustment stock (otherwise the
+            // delta would be counted twice). Runs under the same product row
+            // lock; a short bin with allowNegative=false throws and rolls the
+            // whole adjustment back.
+            if ($locationId !== null) {
+                app(ProductLocationStockService::class)
+                    ->applyDelta($locked, $locationId, $quantity, allowNegativeBin: $allowNegative);
+            }
+
+            $locked->update(['stock' => $quantityAfter]);
+
+            // Sync the caller's in-memory instance so $product->stock reflects
+            // the new value without an extra query.
+            $product->setRawAttributes(
+                array_merge($product->getAttributes(), ['stock' => $quantityAfter])
+            );
+            $product->syncOriginal();
+
+            // Fan out the webhook lifecycle event only once the surrounding
+            // stock transaction commits, so subscribers never see an
+            // adjustment that was rolled back and the lock is released sooner.
+            DB::afterCommit(fn () => do_action('stock_adjusted', $adjustment, $product));
+
+            return $adjustment;
+        });
+    }
+
+    /**
+     * Create a stock adjustment for a product variant.
+     *
+     * @return static
+     */
+    public static function adjustVariant(
+        ProductVariant $variant,
+        int $quantity,
+        string $type,
+        ?string $reason = null,
+        ?string $notes = null,
+        ?Model $reference = null,
+        bool $allowNegative = true
+    ): self {
+        return DB::transaction(function () use ($variant, $quantity, $type, $reason, $notes, $reference, $allowNegative) {
+            // Re-fetch the variant with a row lock — same race protection as
+            // adjust() above.
+            $locked = ProductVariant::where('id', $variant->id)->lockForUpdate()->firstOrFail();
+
+            $quantityBefore = $locked->stock;
+            $quantityAfter = $quantityBefore + $quantity;
+
+            if (! $allowNegative && $quantityAfter < 0) {
+                throw new InsufficientStockException(
+                    'Cannot remove '.abs($quantity)." units; only {$quantityBefore} on hand."
+                );
+            }
+
+            $adjustment = self::create([
+                'organization_id' => $locked->organization_id,
+                'product_id' => $locked->product_id,
+                'product_variant_id' => $locked->id,
+                'user_id' => auth()->id(),
+                'type' => $type,
+                'quantity_before' => $quantityBefore,
+                'quantity_after' => $quantityAfter,
+                'adjustment_quantity' => $quantity,
+                'reason' => $reason,
+                'notes' => $notes,
+                'reference_type' => $reference ? get_class($reference) : null,
+                'reference_id' => $reference?->id,
+            ]);
+
+            $locked->update(['stock' => $quantityAfter]);
+
+            $variant->setRawAttributes(
+                array_merge($variant->getAttributes(), ['stock' => $quantityAfter])
+            );
+            $variant->syncOriginal();
+
+            // Pass null for the product so the subscriber resolves it from the
+            // adjustment relation; the webhook fires post-commit either way.
+            DB::afterCommit(fn () => do_action('stock_adjusted', $adjustment, null));
+
+            return $adjustment;
+        });
+    }
+}

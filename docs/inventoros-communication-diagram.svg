@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Inventoros Communication Diagram</title>
+  <desc id="desc">UML communication diagram showing objects and sequenced messages used to create and fulfill a sales order.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L11,4 L0,8 Z" fill="#333"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #222; }
+      .subtitle { font: italic 17px Arial, sans-serif; fill: #444; }
+      .object { fill: #fff; stroke: #333; stroke-width: 2.5; }
+      .object-name { font: 700 20px Arial, sans-serif; fill: #222; }
+      .object-type { font: italic 16px Arial, sans-serif; fill: #444; }
+      .message { fill: none; stroke: #333; stroke-width: 2.2; marker-end: url(#arrow); }
+      .message-label { font: 400 16px Arial, sans-serif; fill: #222; }
+      .note { font: italic 15px Arial, sans-serif; fill: #555; }
+      .legend { font: 400 16px Arial, sans-serif; fill: #315b88; }
+    </style>
+  </defs>
+  <rect width="1800" height="1200" fill="#fff"/>
+  <text x="90" y="65" class="title">Inventoros Communication Diagram</text>
+  <text x="90" y="99" class="subtitle">Shows the interactions between objects in terms of sequenced messages during sales order processing.</text>
+  <text x="90" y="125" class="subtitle">The network structure emphasizes which objects collaborate most frequently.</text>
+
+  <!-- objects -->
+  <rect x="125" y="230" width="285" height="115" class="object"/>
+  <text x="165" y="275" class="object-name">OrderPage</text>
+  <text x="165" y="308" class="object-type">:VuePage</text>
+
+  <rect x="560" y="230" width="315" height="115" class="object"/>
+  <text x="600" y="275" class="object-name">OrderController</text>
+  <text x="600" y="308" class="object-type">:HttpController</text>
+
+  <rect x="1030" y="230" width="315" height="115" class="object"/>
+  <text x="1070" y="275" class="object-name">OrderService</text>
+  <text x="1070" y="308" class="object-type">:ApplicationService</text>
+
+  <rect x="1440" y="230" width="270" height="115" class="object"/>
+  <text x="1480" y="275" class="object-name">Order</text>
+  <text x="1480" y="308" class="object-type">:EloquentModel</text>
+
+  <rect x="300" y="570" width="300" height="115" class="object"/>
+  <text x="340" y="615" class="object-name">Customer</text>
+  <text x="340" y="648" class="object-type">:Model</text>
+
+  <rect x="770" y="570" width="330" height="115" class="object"/>
+  <text x="810" y="615" class="object-name">InventoryService</text>
+  <text x="810" y="648" class="object-type">:DomainService</text>
+
+  <rect x="1270" y="570" width="300" height="115" class="object"/>
+  <text x="1310" y="615" class="object-name">StockMovement</text>
+  <text x="1310" y="648" class="object-type">:Model</text>
+
+  <rect x="580" y="880" width="300" height="115" class="object"/>
+  <text x="620" y="925" class="object-name">OrderRepository</text>
+  <text x="620" y="958" class="object-type">:Persistence</text>
+
+  <rect x="1040" y="880" width="300" height="115" class="object"/>
+  <text x="1080" y="925" class="object-name">QueueWorker</text>
+  <text x="1080" y="958" class="object-type">:JobProcessor</text>
+
+  <!-- messages -->
+  <path d="M410 287 L560 287" class="message"/>
+  <text x="425" y="260" class="message-label">1: submitOrder(customer, items)</text>
+
+  <path d="M875 310 L1030 310" class="message"/>
+  <text x="890" y="285" class="message-label">1.1: createOrder(request)</text>
+
+  <path d="M1345 270 L1440 270" class="message"/>
+  <text x="1360" y="242" class="message-label">1.1.1: newOrder()</text>
+
+  <path d="M1030 340 C900 400 700 445 510 570" class="message"/>
+  <text x="700" y="430" class="message-label">1.2: findCustomer(id)</text>
+
+  <path d="M1030 345 C1010 430 970 500 935 570" class="message"/>
+  <text x="980" y="450" class="message-label">1.3: reserveStock(items)</text>
+
+  <path d="M1100 685 C1070 755 950 820 880 880" class="message"/>
+  <text x="910" y="790" class="message-label">1.3.1: dispatchReservation()</text>
+
+  <path d="M1100 685 C1190 680 1250 650 1270 630" class="message"/>
+  <text x="1130" y="655" class="message-label">1.3.2: recordMovement()</text>
+
+  <path d="M1345 345 C1320 450 1300 520 1300 570" class="message"/>
+  <text x="1355" y="455" class="message-label">1.4: attachMovement()</text>
+
+  <path d="M1440 310 C1320 390 1000 500 770 600" class="message"/>
+  <text x="1190" y="410" class="message-label">1.5: validateAvailability()</text>
+
+  <path d="M1030 330 C930 430 820 700 730 880" class="message"/>
+  <text x="820" y="690" class="message-label">1.6: save(order)</text>
+
+  <path d="M880 910 L1040 910" class="message"/>
+  <text x="900" y="880" class="message-label">1.7: enqueueFulfillment()</text>
+
+  <path d="M1040 960 C850 1035 500 1035 300 685" class="message"/>
+  <text x="505" y="1055" class="message-label">1.8: notifyOrderCreated()</text>
+
+  <path d="M560 325 C450 390 320 420 250 345" class="message"/>
+  <text x="280" y="395" class="message-label">2: return order confirmation</text>
+
+  <!-- annotation -->
+  <text x="90" y="1100" class="legend">Numbering shows message nesting: 1 → 1.1 → 1.1.1.</text>
+  <text x="90" y="1135" class="note">OrderService is the central collaborator coordinating customer lookup, stock reservation, persistence, and fulfillment.</text>
+</svg>

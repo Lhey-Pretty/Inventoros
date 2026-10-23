@@ -1,0 +1,477 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Install;
+
+use App\Http\Controllers\Controller;
+use App\Models\Auth\Organization;
+use App\Models\System\SystemSetting;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Inertia\Inertia;
+
+/**
+ * Controller for handling application installation.
+ *
+ * Manages the installation wizard including system requirements check,
+ * database configuration, and admin account creation.
+ */
+class InstallerController extends Controller
+{
+    /**
+     * Show the installer welcome page.
+     *
+     * @return \Inertia\Response|\Illuminate\Http\RedirectResponse
+     */
+    public function index()
+    {
+        if ($this->isInstalled()) {
+            return redirect('/login');
+        }
+
+        return Inertia::render('Install/Welcome');
+    }
+
+    /**
+     * Check system requirements.
+     *
+     * @return \Inertia\Response|\Illuminate\Http\RedirectResponse
+     */
+    public function requirements()
+    {
+        if ($this->isInstalled()) {
+            return redirect('/login');
+        }
+
+        $requirements = $this->checkRequirements();
+
+        return Inertia::render('Install/Requirements', [
+            'requirements' => $requirements,
+            'allMet' => !in_array(false, array_column($requirements, 'met')),
+        ]);
+    }
+
+    /**
+     * Show database configuration form.
+     *
+     * @return \Inertia\Response|\Illuminate\Http\RedirectResponse
+     */
+    public function database()
+    {
+        if ($this->isInstalled()) {
+            return redirect('/login');
+        }
+
+        // Adding PostgreSQL support alongside MySQL (issue #50). The welcome
+        // page advertises both, the docker-compose ships a `postgres` profile,
+        // but the wizard previously hardcoded MySQL everywhere.
+        $driver = env('DB_CONNECTION', 'mysql');
+        if (!in_array($driver, ['mysql', 'pgsql'], true)) {
+            $driver = 'mysql';
+        }
+
+        return Inertia::render('Install/Database', [
+            'currentConfig' => [
+                'driver' => $driver,
+                'host' => env('DB_HOST', 'localhost'),
+                'port' => env('DB_PORT', $driver === 'pgsql' ? '5432' : '3306'),
+                'database' => env('DB_DATABASE', ''),
+                'username' => env('DB_USERNAME', ''),
+            ],
+        ]);
+    }
+
+    /**
+     * Test database connection.
+     *
+     * @param Request $request The incoming HTTP request containing database credentials
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function testDatabase(Request $request)
+    {
+        if ($this->isInstalled()) {
+            return response()->json(['success' => false, 'message' => 'Application is already installed.'], 403);
+        }
+
+        $request->validate([
+            'driver' => 'required|string|in:mysql,pgsql',
+            'host' => 'required|string',
+            'port' => 'required|integer',
+            'database' => 'required|string',
+            'username' => 'required|string',
+            'password' => 'nullable|string',
+        ]);
+
+        try {
+            $dsn = $this->buildDsn($request->driver, $request->host, (int) $request->port, $request->database);
+
+            $connection = @new \PDO(
+                $dsn,
+                $request->username,
+                $request->password
+            );
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Database connection successful!',
+            ]);
+        } catch (\Exception $e) {
+            Log::warning('Database connection test failed', [
+                'driver' => $request->driver,
+                'host' => $request->host,
+                'database' => $request->database,
+                'error' => $e->getMessage(),
+            ]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Database connection failed: ' . $e->getMessage(),
+            ], 422);
+        }
+    }
+
+    /**
+     * Build a PDO DSN string for the requested driver.
+     *
+     * Added for issue #50 — wizard previously hardcoded a MySQL DSN, which
+     * made PostgreSQL setup impossible despite the docker-compose `postgres`
+     * profile being available.
+     */
+    protected function buildDsn(string $driver, string $host, int $port, string $database): string
+    {
+        return match ($driver) {
+            'pgsql' => "pgsql:host={$host};port={$port};dbname={$database}",
+            default => "mysql:host={$host};port={$port};dbname={$database}",
+        };
+    }
+
+    /**
+     * Save database configuration and run migrations.
+     *
+     * @param Request $request The incoming HTTP request containing database credentials
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function installDatabase(Request $request)
+    {
+        if ($this->isInstalled()) {
+            return response()->json(['success' => false, 'message' => 'Application is already installed.'], 403);
+        }
+
+        $request->validate([
+            'driver' => 'required|string|in:mysql,pgsql',
+            'host' => 'required|string',
+            'port' => 'required|integer',
+            'database' => 'required|string',
+            'username' => 'required|string',
+            'password' => 'nullable|string',
+        ]);
+
+        try {
+            // Update .env file with database config. The driver is written to
+            // DB_CONNECTION inside updateEnvFile() (issue #50).
+            $this->updateEnvFile([
+                'DB_CONNECTION' => $request->driver,
+                'DB_HOST' => $request->host,
+                'DB_PORT' => $request->port,
+                'DB_DATABASE' => $request->database,
+                'DB_USERNAME' => $request->username,
+                'DB_PASSWORD' => $request->password ?? '',
+            ]);
+
+            // Clear all caches
+            Artisan::call('config:clear');
+            Artisan::call('cache:clear');
+
+            // Reconnect to database with new config — purge whichever
+            // connection the user picked, not just MySQL.
+            DB::purge($request->driver);
+            DB::reconnect($request->driver);
+
+            // Run migrations
+            Artisan::call('migrate', ['--force' => true]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Database installed successfully!',
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Database installation failed', [
+                'host' => $request->host,
+                'database' => $request->database,
+                'error' => $e->getMessage(),
+            ]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Installation failed: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
+     * Show admin account creation form.
+     *
+     * @return \Inertia\Response|\Illuminate\Http\RedirectResponse
+     */
+    public function admin()
+    {
+        if ($this->isInstalled()) {
+            return redirect('/login');
+        }
+
+        return Inertia::render('Install/Admin');
+    }
+
+    /**
+     * Create admin account and organization.
+     *
+     * @param Request $request The incoming HTTP request containing admin account data
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function createAdmin(Request $request)
+    {
+        if ($this->isInstalled()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Application is already installed.',
+            ], 403);
+        }
+
+        $validated = $request->validate([
+            'organization_name' => 'required|string|max:255',
+            'admin_name' => 'required|string|max:255',
+            'admin_email' => 'required|string|email|max:255|unique:users,email',
+            'admin_password' => 'required|string|min:8|confirmed',
+        ]);
+
+        try {
+            DB::beginTransaction();
+
+            // Create organization
+            $organization = Organization::create([
+                'name' => $validated['organization_name'],
+                'is_active' => true,
+            ]);
+
+            // Create admin user
+            User::create([
+                'name' => $validated['admin_name'],
+                'email' => $validated['admin_email'],
+                'password' => Hash::make($validated['admin_password']),
+                'organization_id' => $organization->id,
+                'role' => 'admin',
+                'email_verified_at' => now(),
+            ]);
+
+            // Mark installation as complete
+            SystemSetting::set('installed', true, 'boolean', 'Installation completed');
+            SystemSetting::set('installed_at', now()->toDateTimeString(), 'string', 'Installation date');
+            SystemSetting::set('app_version', config('app.version', '0.1.0'), 'string', 'Application version');
+
+            // Switch back to database sessions now that tables exist
+            $this->updateEnvFile([
+                'SESSION_DRIVER' => 'database',
+                'CACHE_STORE' => 'database',
+                'QUEUE_CONNECTION' => 'database',
+            ]);
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Admin account created successfully!',
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Admin account creation failed during installation', [
+                'organization_name' => $validated['organization_name'] ?? null,
+                'admin_email' => $validated['admin_email'] ?? null,
+                'error' => $e->getMessage(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create admin account: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
+     * Show installation complete page.
+     *
+     * @return \Inertia\Response|\Illuminate\Http\RedirectResponse
+     */
+    public function complete()
+    {
+        if (!$this->isInstalled()) {
+            return redirect()->route('install.index');
+        }
+
+        return Inertia::render('Install/Complete');
+    }
+
+    /**
+     * Check if the application is already installed.
+     *
+     * @return bool
+     */
+    protected function isInstalled(): bool
+    {
+        try {
+            return SystemSetting::get('installed', false) === true;
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Check system requirements.
+     *
+     * @return array<string, array{name: string, required: string, current: string, met: bool}>
+     */
+    protected function checkRequirements(): array
+    {
+        return [
+            [
+                'name' => 'PHP Version',
+                'required' => '8.2.0',
+                'current' => PHP_VERSION,
+                'met' => version_compare(PHP_VERSION, '8.2.0', '>='),
+            ],
+            [
+                'name' => 'PDO Extension',
+                'required' => 'Enabled',
+                'current' => extension_loaded('pdo') ? 'Enabled' : 'Disabled',
+                'met' => extension_loaded('pdo'),
+            ],
+            [
+                // At least one database driver must be available. The wizard
+                // supports MySQL and PostgreSQL (issue #50).
+                'name' => 'Database Driver (MySQL or PostgreSQL)',
+                'required' => 'pdo_mysql or pdo_pgsql',
+                'current' => $this->describeAvailableDbDrivers(),
+                'met' => extension_loaded('pdo_mysql') || extension_loaded('pdo_pgsql'),
+            ],
+            [
+                'name' => 'OpenSSL Extension',
+                'required' => 'Enabled',
+                'current' => extension_loaded('openssl') ? 'Enabled' : 'Disabled',
+                'met' => extension_loaded('openssl'),
+            ],
+            [
+                'name' => 'Mbstring Extension',
+                'required' => 'Enabled',
+                'current' => extension_loaded('mbstring') ? 'Enabled' : 'Disabled',
+                'met' => extension_loaded('mbstring'),
+            ],
+            [
+                'name' => 'Tokenizer Extension',
+                'required' => 'Enabled',
+                'current' => extension_loaded('tokenizer') ? 'Enabled' : 'Disabled',
+                'met' => extension_loaded('tokenizer'),
+            ],
+            [
+                'name' => 'JSON Extension',
+                'required' => 'Enabled',
+                'current' => extension_loaded('json') ? 'Enabled' : 'Disabled',
+                'met' => extension_loaded('json'),
+            ],
+            [
+                'name' => '.env File',
+                'required' => 'Writable',
+                'current' => is_writable(base_path('.env')) ? 'Writable' : 'Not Writable',
+                'met' => is_writable(base_path('.env')),
+            ],
+            [
+                'name' => 'Storage Directory',
+                'required' => 'Writable',
+                'current' => is_writable(storage_path()) ? 'Writable' : 'Not Writable',
+                'met' => is_writable(storage_path()),
+            ],
+        ];
+    }
+
+    /**
+     * Human-readable list of available PDO database drivers (issue #50).
+     */
+    protected function describeAvailableDbDrivers(): string
+    {
+        $available = array_filter([
+            extension_loaded('pdo_mysql') ? 'pdo_mysql' : null,
+            extension_loaded('pdo_pgsql') ? 'pdo_pgsql' : null,
+        ]);
+
+        return $available === [] ? 'None' : implode(', ', $available);
+    }
+
+    /**
+     * Update .env file with new values.
+     *
+     * @param array<string, string> $data The key-value pairs to update
+     * @return void
+     */
+    protected function updateEnvFile(array $data): void
+    {
+        $envFile = base_path('.env');
+        $envContent = file_get_contents($envFile);
+
+        foreach ($data as $key => $value) {
+            // Always quote + escape the value so passwords containing $, ",
+            // backslash, #, or newlines write a valid env-file line that
+            // phpdotenv will parse back to the original string. Previously
+            // the raw $value was concatenated unquoted — a password like
+            // p@ss$1word became a shell-style variable lookup at parse time,
+            // pa"ss broke the line, and # truncated the value at a comment.
+            $replacement = "{$key}=" . static::quoteEnvValue($value);
+
+            // Match the key at the start of a line (handles commented and uncommented)
+            $pattern = "/^#?\s*{$key}=.*/m";
+
+            $count = preg_match_all($pattern, $envContent);
+
+            if ($count > 0) {
+                // Replace only the first occurrence, remove subsequent ones
+                $replaced = false;
+                $envContent = preg_replace_callback($pattern, function($matches) use ($replacement, &$replaced) {
+                    if (!$replaced) {
+                        $replaced = true;
+                        return $replacement;
+                    }
+                    return ''; // Remove duplicate entries
+                }, $envContent);
+
+                // Clean up empty lines created by removing duplicates
+                $envContent = preg_replace("/\n\n\n+/", "\n\n", $envContent);
+            } else {
+                // Key doesn't exist, append it
+                $envContent .= "\n{$replacement}";
+            }
+        }
+
+        file_put_contents($envFile, $envContent);
+    }
+
+    /**
+     * Quote and escape a value for safe inclusion in a .env line.
+     *
+     * Wraps the value in double quotes and escapes the four characters
+     * that change meaning inside a double-quoted phpdotenv string:
+     * backslash, double-quote, dollar, plus literal newlines/carriage
+     * returns which can't appear unescaped on a single .env line.
+     */
+    public static function quoteEnvValue(string $value): string
+    {
+        $escaped = strtr($value, [
+            '\\' => '\\\\',
+            '"' => '\\"',
+            '$' => '\\$',
+            "\n" => '\\n',
+            "\r" => '\\r',
+        ]);
+
+        return '"' . $escaped . '"';
+    }
+}

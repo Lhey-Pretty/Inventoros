@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1336" height="1543" viewBox="0 0 1336 1543">
+<title>Inventoros ERD - 05-system-integrations</title><defs><marker id="crow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,7 M0,7 L12,7 M0,14 L12,7" fill="none" stroke="#475569" stroke-width="1.5"/></marker><marker id="one" markerWidth="10" markerHeight="14" refX="8" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M7,0 L7,14" fill="none" stroke="#475569" stroke-width="1.5"/></marker></defs><style>.bg{fill:#ffffff}.title{font:700 26px Arial;fill:#111827}.sub{font:13px Arial;fill:#374151}.card{fill:#ffffff;stroke:#4b5563;stroke-width:1.5}.name{font:700 15px Arial;fill:#111827}.field{font:12px Consolas,monospace;fill:#111827}.key{font-weight:700;fill:#111827}.line{stroke:#374151;stroke-width:1.3;fill:none;marker-end:url(#arrow);opacity:.78}.label{font:11px Arial;fill:#374151}</style><rect class="bg" width="100%" height="100%"/>
+<text class="title" x="45" y="42">Inventoros ERD - system / integrations</text><text class="sub" x="45" y="70">Crow-foot notation: | = one, crow foot = many, lines attach to table borders</text>
+<path class="line" marker-start="url(#crow)" marker-end="url(#one)" d="M45 656 L20 656 L20 80 L1090 80 L1090 333"/><text class="label" x="25" y="640">webhook_id</text>
+<path class="line" marker-start="url(#crow)" marker-end="url(#one)" d="M473 656 L450 656 L450 80 L1050 80 L1050 333"/><text class="label" x="455" y="640">organization_id</text>
+<path class="line" marker-start="url(#crow)" marker-end="url(#one)" d="M45 1338 L20 1338 L20 80 L1050 80 L1050 333"/><text class="label" x="25" y="1320">webhook_id / organization_id</text>
+<text class="label" x="900" y="1450">Organization and user FKs connect to Organization &amp; Admin page</text>
+<g><rect class="card" x="45" y="105" width="390" height="190" rx="7"/><rect x="45" y="105" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="57" y="125">activity_logs</text>
+<text class="field key" x="57" y="154">id : BIGINT UNSIGNED</text>
+<text class="field" x="57" y="170">organization_id : BIGINT UNSIGNED</text>
+<text class="field" x="57" y="186">user_id : BIGINT UNSIGNED</text>
+<text class="field" x="57" y="202">user_agent : TEXT</text>
+<text class="field" x="57" y="218">created_at : TIMESTAMP</text>
+<text class="field" x="57" y="234">updated_at : TIMESTAMP</text>
+</g>
+<g><rect class="card" x="473" y="105" width="390" height="190" rx="7"/><rect x="473" y="105" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="485" y="125">notifications</text>
+<text class="field key" x="485" y="154">id : BIGINT UNSIGNED</text>
+<text class="field" x="485" y="170">organization_id : BIGINT UNSIGNED</text>
+<text class="field" x="485" y="186">user_id : BIGINT UNSIGNED</text>
+<text class="field" x="485" y="202">type : VARCHAR(255)</text>
+<text class="field" x="485" y="218">message : TEXT</text>
+<text class="field" x="485" y="234">data : JSON</text>
+<text class="field" x="485" y="250">priority : VARCHAR(255)</text>
+</g>
+<g><rect class="card" x="901" y="105" width="390" height="190" rx="7"/><rect x="901" y="105" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="913" y="125">plugins</text>
+<text class="field key" x="913" y="154">id : BIGINT UNSIGNED</text>
+<text class="field" x="913" y="170">slug : VARCHAR(255)</text>
+<text class="field" x="913" y="186">activated_at : TIMESTAMP</text>
+<text class="field" x="913" y="202">deactivated_at : TIMESTAMP</text>
+<text class="field" x="913" y="218">created_at : TIMESTAMP</text>
+<text class="field" x="913" y="234">updated_at : TIMESTAMP</text>
+</g>
+<g><rect class="card" x="45" y="333" width="390" height="190" rx="7"/><rect x="45" y="333" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="57" y="353">settings</text>
+<text class="field key" x="57" y="382">id : BIGINT UNSIGNED</text>
+<text class="field" x="57" y="398">organization_id : BIGINT UNSIGNED</text>
+<text class="field" x="57" y="414">key : VARCHAR(255)</text>
+<text class="field" x="57" y="430">value : TEXT</text>
+<text class="field" x="57" y="446">encrypted : BOOLEAN</text>
+<text class="field" x="57" y="462">created_at : TIMESTAMP</text>
+<text class="field" x="57" y="478">updated_at : TIMESTAMP</text>
+</g>
+<g><rect class="card" x="473" y="333" width="390" height="190" rx="7"/><rect x="473" y="333" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="485" y="353">system_settings</text>
+<text class="field key" x="485" y="382">id : BIGINT UNSIGNED</text>
+</g>
+<g><rect class="card" x="901" y="333" width="390" height="190" rx="7"/><rect x="901" y="333" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="913" y="353">webhooks</text>
+<text class="field key" x="913" y="382">id : BIGINT UNSIGNED</text>
+<text class="field" x="913" y="398">organization_id : BIGINT UNSIGNED</text>
+<text class="field" x="913" y="414">name : VARCHAR(255)</text>
+<text class="field" x="913" y="430">url : VARCHAR(255)</text>
+<text class="field" x="913" y="446">secret : VARCHAR(64)</text>
+<text class="field" x="913" y="462">events : JSON</text>
+<text class="field" x="913" y="478">created_by : BIGINT UNSIGNED</text>
+<text class="field" x="913" y="494">created_at : TIMESTAMP</text>
+<text class="field" x="913" y="510">Ã¢â‚¬Â¦ 1 more fields</text>
+</g>
+<g><rect class="card" x="45" y="561" width="390" height="190" rx="7"/><rect x="45" y="561" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="57" y="581">webhook_deliveries</text>
+<text class="field key" x="57" y="610">id : BIGINT UNSIGNED</text>
+<text class="field" x="57" y="626">webhook_id : BIGINT UNSIGNED</text>
+<text class="field" x="57" y="642">event : VARCHAR(255)</text>
+<text class="field" x="57" y="658">payload : JSON</text>
+<text class="field" x="57" y="674">response_body : TEXT</text>
+<text class="field" x="57" y="690">attempts : TINYINT UNSIGNED</text>
+<text class="field" x="57" y="706">next_retry_at : TIMESTAMP</text>
+<text class="field" x="57" y="722">status : ENUM(&apos;[&apos;pending&apos;,&apos;success&apos;,&apos;failed&apos;])</text>
+<text class="field" x="57" y="738">Ã¢â‚¬Â¦ 3 more fields</text>
+</g>
+<g><rect class="card" x="473" y="561" width="390" height="190" rx="7"/><rect x="473" y="561" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="485" y="581">saved_reports</text>
+<text class="field key" x="485" y="610">id : BIGINT UNSIGNED</text>
+<text class="field" x="485" y="626">organization_id : BIGINT UNSIGNED</text>
+<text class="field" x="485" y="642">created_by : BIGINT UNSIGNED</text>
+<text class="field" x="485" y="658">name : VARCHAR(255)</text>
+<text class="field" x="485" y="674">description : TEXT</text>
+<text class="field" x="485" y="690">data_source : VARCHAR(255)</text>
+</g>
+<g><rect class="card" x="901" y="561" width="390" height="190" rx="7"/><rect x="901" y="561" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="913" y="581">data_exports</text>
+<text class="field key" x="913" y="610">id : BIGINT UNSIGNED</text>
+<text class="field" x="913" y="626">organization_id : BIGINT UNSIGNED</text>
+<text class="field" x="913" y="642">user_id : BIGINT UNSIGNED</text>
+<text class="field" x="913" y="658">type : VARCHAR(255)</text>
+<text class="field" x="913" y="674">disk : VARCHAR(255)</text>
+<text class="field" x="913" y="690">path : VARCHAR(255)</text>
+<text class="field" x="913" y="706">filters : JSON</text>
+<text class="field" x="913" y="722">status : VARCHAR(255)</text>
+<text class="field" x="913" y="738">Ã¢â‚¬Â¦ 4 more fields</text>
+</g>
+<g><rect class="card" x="45" y="789" width="390" height="190" rx="7"/><rect x="45" y="789" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="57" y="809">cache</text>
+<text class="field" x="57" y="838">key : VARCHAR(255)</text>
+</g>
+<g><rect class="card" x="473" y="789" width="390" height="190" rx="7"/><rect x="473" y="789" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="485" y="809">cache_locks</text>
+<text class="field" x="485" y="838">key : VARCHAR(255)</text>
+</g>
+<g><rect class="card" x="901" y="789" width="390" height="190" rx="7"/><rect x="901" y="789" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="913" y="809">jobs</text>
+<text class="field key" x="913" y="838">id : BIGINT UNSIGNED</text>
+</g>
+<g><rect class="card" x="45" y="1017" width="390" height="190" rx="7"/><rect x="45" y="1017" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="57" y="1037">job_batches</text>
+<text class="field key" x="57" y="1066">id : VARCHAR(255)</text>
+</g>
+<g><rect class="card" x="473" y="1017" width="390" height="190" rx="7"/><rect x="473" y="1017" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="485" y="1037">failed_jobs</text>
+<text class="field key" x="485" y="1066">id : BIGINT UNSIGNED</text>
+</g>
+<g><rect class="card" x="901" y="1017" width="390" height="190" rx="7"/><rect x="901" y="1017" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="913" y="1037">password_reset_tokens</text>
+<text class="field" x="913" y="1066">email : VARCHAR(255)</text>
+</g>
+<g><rect class="card" x="45" y="1245" width="390" height="190" rx="7"/><rect x="45" y="1245" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="57" y="1265">sessions</text>
+<text class="field key" x="57" y="1294">id : VARCHAR(255)</text>
+</g>
+<g><rect class="card" x="473" y="1245" width="390" height="190" rx="7"/><rect x="473" y="1245" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="485" y="1265">personal_access_tokens</text>
+<text class="field key" x="485" y="1294">id : BIGINT UNSIGNED</text>
+<text class="field" x="485" y="1310">tokenable_type : VARCHAR(255)</text>
+<text class="field" x="485" y="1326">tokenable_id : BIGINT UNSIGNED</text>
+<text class="field" x="485" y="1342">name : TEXT</text>
+<text class="field" x="485" y="1358">token : VARCHAR(64)</text>
+<text class="field" x="485" y="1374">abilities : TEXT</text>
+<text class="field" x="485" y="1390">last_used_at : TIMESTAMP</text>
+<text class="field" x="485" y="1406">expires_at : TIMESTAMP</text>
+<text class="field" x="485" y="1422">Ã¢â‚¬Â¦ 2 more fields</text>
+</g>
+<g><rect class="card" x="901" y="1245" width="390" height="190" rx="7"/><rect x="901" y="1245" width="390" height="30" rx="7" fill="#475569"/><text class="name" x="913" y="1265">email_logs</text>
+<text class="field key" x="913" y="1294">id : BIGINT UNSIGNED</text>
+<text class="field" x="913" y="1310">organization_id : BIGINT UNSIGNED</text>
+<text class="field" x="913" y="1326">user_id : BIGINT UNSIGNED</text>
+<text class="field" x="913" y="1342">type : VARCHAR(255)</text>
+<text class="field" x="913" y="1358">status : ENUM(&apos;[&apos;sent&apos;,&apos;failed&apos;]&apos;)</text>
+<text class="field" x="913" y="1374">error_message : TEXT</text>
+<text class="field" x="913" y="1390">created_at : TIMESTAMP</text>
+<text class="field" x="913" y="1406">updated_at : TIMESTAMP</text>
+</g>
+<text class="sub" x="45" y="1518">Generated from docs/inventoros-erd.sql Ã¢â‚¬Â¢ Upload SVG to Canva and use Ungroup when available.</text></svg>

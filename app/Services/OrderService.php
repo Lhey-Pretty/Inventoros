@@ -1,0 +1,564 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services;
+
+use App\Enums\OrderStatus;
+use App\Exceptions\InsufficientStockException;
+use App\Exceptions\InvalidOrderItemException;
+use App\Models\Inventory\Product;
+use App\Models\Inventory\ProductVariant;
+use App\Models\Inventory\StockAdjustment;
+use App\Models\Order\Order;
+use App\Models\Order\OrderItem;
+use App\Models\User;
+use App\Support\Money;
+use App\Support\SequenceNumberRetry;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Single home for sales-order creation.
+ *
+ * The Inertia, REST, GraphQL, and MCP surfaces each used to hand-roll the same
+ * lock-validate-decrement transaction, and they had already drifted (different
+ * stock checks, different ledger fidelity, auth() vs payload for the actor).
+ * This service owns the invariant so every surface creates orders identically:
+ *
+ *  - order_number is generated INSIDE the transaction and the whole thing is
+ *    wrapped in SequenceNumberRetry, so a unique-constraint collision on a
+ *    concurrent insert is retried rather than surfaced.
+ *  - every referenced product is batch-locked with SELECT ... FOR UPDATE before
+ *    any availability check, closing the read-modify-write race on stock.
+ *  - availability is validated across ALL line items first (multiple lines of
+ *    the same product accumulate against one running balance).
+ *  - a StockAdjustment ledger row is written per line item with faithful
+ *    quantity_before / quantity_after threading, and stock is decremented once
+ *    per unique product.
+ *
+ * The caller resolves the warehouse (session/default fallback lives in the web
+ * layer) and passes the acting User explicitly — the service never reaches for
+ * auth(), so it behaves identically under web, API, queue, and console.
+ */
+final class OrderService
+{
+    /**
+     * Create an order with its line items and stock movements.
+     *
+     * @param  array<string, mixed>  $data  Validated order payload. Must contain
+     *                                      an `items` array of
+     *                                      {product_id, quantity, unit_price};
+     *                                      may contain customer_*, status,
+     *                                      order_date, warehouse_id, tax,
+     *                                      shipping, notes, approval_status.
+     * @param  User  $creator  The acting user; sets organization_id, created_by,
+     *                         and the ledger actor.
+     * @param  string  $source  Order source channel (manual, ebay, …).
+     *
+     * @throws \Exception When a product is missing or stock is insufficient.
+     * @throws QueryException On unrecoverable DB errors.
+     */
+    public function create(array $data, User $creator, string $source = 'manual'): Order
+    {
+        $data['organization_id'] = $creator->organization_id;
+        $data['created_by'] = $creator->id;
+        $data['source'] = $source;
+        $data['approval_status'] ??= 'pending';
+
+        $order = SequenceNumberRetry::create(fn () => DB::transaction(function () use ($data, $creator) {
+            $orgId = $data['organization_id'];
+            $data['order_number'] = Order::generateOrderNumber($orgId);
+
+            // Batch-lock every referenced product (and variant) in single
+            // SELECT ... FOR UPDATE queries so concurrent orders can't race the
+            // read-modify-write on stock.
+            $productIds = array_unique(array_column($data['items'], 'product_id'));
+            $products = Product::whereIn('id', $productIds)
+                ->where('organization_id', $orgId)
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
+
+            $variantIds = array_values(array_unique(array_filter(
+                array_map(fn ($item) => $item['product_variant_id'] ?? null, $data['items'])
+            )));
+            $variants = $variantIds === []
+                ? collect()
+                : ProductVariant::whereIn('id', $variantIds)
+                    ->where('organization_id', $orgId)
+                    ->lockForUpdate()
+                    ->get()
+                    ->keyBy('id');
+
+            // Resolve each line's stock target once: a specific variant when one
+            // is chosen (validating ownership), otherwise the product itself.
+            // A variant-tracked product requires a variant on every new line.
+            $lines = [];
+            foreach ($data['items'] as $item) {
+                $pid = $item['product_id'];
+                if (! $products->has($pid)) {
+                    throw new \Exception("Product not found: {$pid}");
+                }
+                $product = $products[$pid];
+                $variantId = $item['product_variant_id'] ?? null;
+
+                if ($variantId !== null) {
+                    $variant = $variants->get($variantId);
+                    if (! $variant || $variant->product_id !== $product->id) {
+                        throw new InvalidOrderItemException(
+                            "Variant {$variantId} does not belong to product {$product->name}."
+                        );
+                    }
+                    $target = $variant;
+                    $key = "v{$variantId}";
+                } else {
+                    if ($product->has_variants) {
+                        throw new InvalidOrderItemException(
+                            "{$product->name} is sold by variant; each line item needs a product_variant_id."
+                        );
+                    }
+                    $variant = null;
+                    $target = $product;
+                    $key = "p{$pid}";
+                }
+
+                $lines[] = compact('item', 'product', 'variant', 'target', 'key')
+                    + ['qty' => (int) $item['quantity']];
+            }
+
+            // Validate availability across ALL lines first. Lines sharing a
+            // target (same product, or same variant) accumulate against one
+            // running balance.
+            $running = [];
+            foreach ($lines as $line) {
+                $key = $line['key'];
+                $running[$key] = ($running[$key] ?? (int) $line['target']->stock) - $line['qty'];
+                if ($running[$key] < 0) {
+                    throw new InsufficientStockException(
+                        'Insufficient stock for '.$this->lineLabel($line)
+                        .". Available: {$line['target']->stock}, Requested: {$line['qty']}"
+                    );
+                }
+            }
+
+            // Build order-item rows + stock-adjustment rows. quantity_before and
+            // quantity_after thread the running stock so the ledger is faithful
+            // when the order touches the same target twice.
+            $subtotal = '0';
+            $itemTaxTotal = '0';
+            $orderItemRows = [];
+            $now = now();
+            $adjustmentRows = [];
+            $perTargetQty = [];
+            $targets = [];
+            $threadStock = [];
+
+            foreach ($lines as $line) {
+                $item = $line['item'];
+                $product = $line['product'];
+                $variant = $line['variant'];
+                $qty = $line['qty'];
+                $key = $line['key'];
+                $targets[$key] = $line['target'];
+
+                // unit_price is optional: callers may omit it and fall back to
+                // the variant's own price (when a variant is chosen) or the
+                // product's selling/list price.
+                $unitPrice = $item['unit_price']
+                    ?? $variant?->price
+                    ?? $product->selling_price
+                    ?? $product->price
+                    ?? 0;
+                $itemTax = $item['tax'] ?? 0;
+
+                $itemSubtotal = Money::multiply($unitPrice, $qty);
+                $subtotal = Money::add($subtotal, $itemSubtotal);
+                $itemTaxTotal = Money::add($itemTaxTotal, $itemTax);
+
+                $orderItemRows[] = [
+                    'product_id' => $product->id,
+                    'product_variant_id' => $variant?->id,
+                    'product_name' => $product->name,
+                    'sku' => $variant?->sku ?? $product->sku,
+                    'quantity' => $qty,
+                    'unit_price' => $unitPrice,
+                    'subtotal' => $itemSubtotal,
+                    'tax' => $itemTax,
+                    'total' => Money::add($itemSubtotal, $itemTax),
+                ];
+
+                $perTargetQty[$key] = ($perTargetQty[$key] ?? 0) + $qty;
+                $beforeForEntry = $threadStock[$key] ?? (int) $line['target']->stock;
+                $afterForEntry = $beforeForEntry - $qty;
+                $threadStock[$key] = $afterForEntry;
+
+                $adjustmentRows[] = [
+                    'organization_id' => $orgId,
+                    'product_id' => $product->id,
+                    'product_variant_id' => $variant?->id,
+                    'user_id' => $creator->id,
+                    'type' => 'order_fulfillment',
+                    'quantity_before' => $beforeForEntry,
+                    'quantity_after' => $afterForEntry,
+                    'adjustment_quantity' => -$qty,
+                    'reason' => null,  // set after order_number known
+                    'notes' => null,
+                    'reference_type' => Order::class,
+                    'reference_id' => null,  // set after $order is created
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+            }
+
+            // Order tax = any order-level tax (web) plus the sum of per-line
+            // taxes (API). Exactly one side is non-zero per surface today, so
+            // this preserves both: web keeps its order-level tax with zero line
+            // tax; API keeps its summed line tax with no order-level tax.
+            $data['subtotal'] = $subtotal;
+            $data['tax'] = Money::add($data['tax'] ?? 0, $itemTaxTotal);
+            $data['shipping'] = Money::of($data['shipping'] ?? 0);
+            $data['total'] = Money::add($subtotal, $data['tax'], $data['shipping']);
+
+            $order = Order::create($data);
+
+            // Fill in the order_id-dependent fields and bulk-insert.
+            foreach ($orderItemRows as &$row) {
+                $row['order_id'] = $order->id;
+                $row['created_at'] = $now;
+                $row['updated_at'] = $now;
+            }
+            unset($row);
+            OrderItem::insert($orderItemRows);
+
+            foreach ($adjustmentRows as &$adj) {
+                $adj['reason'] = "Order {$order->order_number} fulfilled";
+                $adj['reference_id'] = $order->id;
+            }
+            unset($adj);
+            StockAdjustment::insert($adjustmentRows);
+
+            // Decrement stock once per unique target — the variant when one was
+            // chosen, otherwise the product. This is the fix for variant counts
+            // drifting: a line sold as a variant no longer decrements the parent.
+            $locationStock = app(ProductLocationStockService::class);
+            foreach ($perTargetQty as $key => $totalQty) {
+                $target = $targets[$key];
+
+                // Draw the sold units out of the product's location bins before
+                // dropping the total, so the per-location breakdown never claims
+                // more than exists. Products only (bins are per-product; variant
+                // stock has no location breakdown).
+                if ($target instanceof Product) {
+                    $locationStock->consume($target, $totalQty);
+                }
+
+                $target->decrement('stock', $totalQty);
+            }
+
+            // Allocate serials to each serial-tracked line, pinning the consumed
+            // units to their order item so a later cancellation releases exactly
+            // those serials. Best-effort during the transition to
+            // serials-as-source-of-truth: products without enough tracked
+            // serials are left untouched, so creation is unchanged for them.
+            $order->load('items');
+            $allocator = app(TrackedStockAllocationService::class);
+            foreach ($order->items as $orderItem) {
+                $product = $products->get($orderItem->product_id);
+                if ($product !== null) {
+                    $allocator->allocateForOrderItem($product, (int) $orderItem->quantity, $orderItem);
+                }
+            }
+
+            return $order;
+        }));
+
+        // Fire the action hook once the order and its line items are committed,
+        // from the single service every surface (web, REST, GraphQL, MCP) uses —
+        // so plugins and webhooks observe order creation consistently, with the
+        // full aggregate present (firing on the model `created` event would see
+        // an itemless order, since items are inserted after Order::create).
+        do_action('order_created', $order, $creator);
+
+        return $order;
+    }
+
+    /**
+     * Cancel an order and restock its items.
+     *
+     * Locks the order row and re-reads status inside the transaction so a
+     * double-submit or a concurrent ship/cancel cannot restock twice or
+     * restock inventory that already left the warehouse. Shared by the web,
+     * REST, and GraphQL surfaces (MCP exposes no order mutation).
+     *
+     * @throws \RuntimeException When the order has already shipped/delivered.
+     */
+    public function cancel(Order $order): Order
+    {
+        return DB::transaction(function () use ($order) {
+            $locked = Order::whereKey($order->getKey())->lockForUpdate()->firstOrFail();
+
+            if ($locked->status === OrderStatus::CANCELLED) {
+                return $locked; // idempotent — never restock twice
+            }
+
+            if (in_array($locked->status, [OrderStatus::SHIPPED, OrderStatus::DELIVERED], true)) {
+                throw new \RuntimeException(
+                    "Cannot cancel an order that has already been {$locked->status->value}."
+                );
+            }
+
+            $locked->load('items.product', 'items.variant');
+
+            foreach ($locked->items as $item) {
+                $this->restockItem($item, "Order {$locked->order_number} cancelled", $locked);
+            }
+
+            $locked->update(['status' => OrderStatus::CANCELLED]);
+
+            return $locked;
+        });
+    }
+
+    /**
+     * Restock a soon-to-be-deleted order's items — but only when the stock it
+     * holds is still physically on hand and hasn't already been returned.
+     *
+     * Stock is decremented at creation, so a pending/processing order still
+     * "holds" those units and deleting it has to give them back. A
+     * SHIPPED/DELIVERED order's goods have physically left the warehouse, and a
+     * CANCELLED order was already restocked by cancel(): restocking either on
+     * delete would invent inventory that isn't there. The order row is locked
+     * and its status re-read inside this transaction so a concurrent
+     * ship/cancel cannot slip a phantom restock past the guard. The caller is
+     * responsible for deleting the order itself (web soft-deletes, REST hard-
+     * deletes its items first) within the same transaction.
+     */
+    public function restockForDeletion(Order $order): void
+    {
+        DB::transaction(function () use ($order) {
+            $locked = Order::whereKey($order->getKey())->lockForUpdate()->firstOrFail();
+
+            // Goods already gone (shipped/delivered) or already returned
+            // (cancelled) → deletion must not re-inject phantom stock.
+            if (in_array($locked->status, [OrderStatus::SHIPPED, OrderStatus::DELIVERED, OrderStatus::CANCELLED], true)) {
+                return;
+            }
+
+            $locked->load('items.product', 'items.variant');
+
+            foreach ($locked->items as $item) {
+                $this->restockItem($item, "Order {$locked->order_number} deleted", $locked);
+            }
+        });
+    }
+
+    /**
+     * Restock a single order line to the stock target that order creation
+     * decremented: the variant when the line was sold as one, otherwise the
+     * product. Crediting the parent product for a variant line would leave the
+     * variant permanently depleted while inflating the parent's on-hand count.
+     *
+     * Public so the web order controller's hand-rolled edit/reject restock
+     * loops share the same variant-aware logic. The caller must have loaded the
+     * item's `product` (and `variant` for variant lines).
+     */
+    public function restockItem(OrderItem $item, string $reason, Order $order): void
+    {
+        // Lock the product row FIRST, before releasing tracked records or
+        // adjusting stock. create() locks the product then allocates serials/
+        // batches and bins; this restock path releases them then adjusts, so
+        // without the leading product lock the two acquire (product, serials/
+        // batches) in opposite orders and can ABBA-deadlock on a concurrent
+        // order creation for the same product. adjust()'s later re-lock is
+        // harmlessly re-entrant.
+        if ($item->product_id !== null) {
+            Product::whereKey($item->product_id)->lockForUpdate()->first();
+        }
+
+        // Return any serials this line consumed to available before restocking
+        // the count, so the serial records track the goods coming back. No-op
+        // for untracked lines and best-effort skips.
+        app(TrackedStockAllocationService::class)->releaseForOrderItem($item);
+
+        if ($item->product_variant_id !== null && $item->variant !== null) {
+            StockAdjustment::adjustVariant(
+                $item->variant,
+                $item->quantity,
+                'order_cancellation',
+                $reason,
+                null,
+                $order
+            );
+
+            return;
+        }
+
+        if ($item->product !== null) {
+            StockAdjustment::adjust(
+                $item->product,
+                $item->quantity,
+                'order_cancellation',
+                $reason,
+                null,
+                $order
+            );
+
+            // Return the units to the product's primary location bin so the
+            // breakdown rises with the restored total. (Units are restored to
+            // the primary location rather than the exact bins they were drawn
+            // from — a deliberate simplification; totals stay correct.)
+            app(ProductLocationStockService::class)->receive($item->product, $item->quantity);
+        }
+    }
+
+    /**
+     * Replace an order's line items wholesale: release everything the order
+     * currently holds (stock, serials, batches, and location bins) back to
+     * inventory, then re-fulfil the supplied line set through the same audited
+     * paths create() uses — bin consume + serial/batch allocation + a
+     * variant-aware ledger.
+     *
+     * The web order edit used to hand-roll per-line stock adjustments that
+     * touched neither the per-location bins nor the tracked serial/batch
+     * records (and always decremented the parent for variant lines), so every
+     * quantity change silently drifted the invariants. Routing edits through
+     * this method keeps them consistent.
+     *
+     * Must run inside the caller's transaction, which holds the order lock.
+     *
+     * @param  array<int, array{product_id:int, product_variant_id?:int|null, quantity:int, unit_price?:mixed}>  $items
+     * @return string the recomputed subtotal (Money string)
+     */
+    public function replaceItems(Order $order, array $items): string
+    {
+        // 1. Release the existing lines completely, then drop them. restockItem
+        //    locks the product first, releases serials/batches, restocks the
+        //    count, and re-bins — returning inventory to its pre-order state.
+        $order->load('items.product', 'items.variant');
+        foreach ($order->items as $existing) {
+            $this->restockItem($existing, "Order {$order->order_number} edited", $order);
+            $existing->delete();
+        }
+
+        // 2. Lock every product/variant the new lines reference, ordered by id,
+        //    before any bin/stock mutation (product-before-bins ordering).
+        $productIds = collect($items)->pluck('product_id')->filter()->unique()->sort()->values();
+        $products = Product::whereIn('id', $productIds)
+            ->where('organization_id', $order->organization_id)
+            ->lockForUpdate()
+            ->get()
+            ->keyBy('id');
+
+        $variantIds = collect($items)->pluck('product_variant_id')->filter()->unique()->sort()->values();
+        $variants = $variantIds->isEmpty()
+            ? collect()
+            : ProductVariant::whereIn('id', $variantIds)
+                ->where('organization_id', $order->organization_id)
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
+
+        // 3. Resolve each line's target (variant vs product) and validate
+        //    availability across all lines against a running balance.
+        $resolved = [];
+        $running = [];
+        foreach ($items as $item) {
+            $product = $products->get($item['product_id']);
+            if (! $product) {
+                throw new InvalidOrderItemException("Product not found: {$item['product_id']}");
+            }
+
+            $variantId = $item['product_variant_id'] ?? null;
+            if ($variantId !== null) {
+                $variant = $variants->get($variantId);
+                if (! $variant || $variant->product_id !== $product->id) {
+                    throw new InvalidOrderItemException("Variant {$variantId} does not belong to product {$product->name}.");
+                }
+                $target = $variant;
+                $key = "v{$variantId}";
+            } else {
+                if ($product->has_variants) {
+                    throw new InvalidOrderItemException("{$product->name} is sold by variant; each line item needs a product_variant_id.");
+                }
+                $variant = null;
+                $target = $product;
+                $key = "p{$product->id}";
+            }
+
+            $qty = (int) $item['quantity'];
+            $running[$key] = ($running[$key] ?? (int) $target->stock) - $qty;
+            if ($running[$key] < 0) {
+                throw new InsufficientStockException(
+                    "Insufficient stock for {$product->name}. Available: {$target->stock}, requested: {$qty}"
+                );
+            }
+
+            $resolved[] = compact('item', 'product', 'variant', 'qty');
+        }
+
+        // 4. Fulfil each line: create the item, then decrement the right target —
+        //    consuming bins + allocating serials/batches for product lines.
+        $subtotal = '0';
+        $locationStock = app(ProductLocationStockService::class);
+        $allocator = app(TrackedStockAllocationService::class);
+
+        foreach ($resolved as $line) {
+            $item = $line['item'];
+            $product = $line['product'];
+            $variant = $line['variant'];
+            $qty = $line['qty'];
+
+            $unitPrice = $item['unit_price'] ?? $variant?->price ?? $product->selling_price ?? $product->price ?? 0;
+            $itemSubtotal = Money::multiply($unitPrice, $qty);
+            $subtotal = Money::add($subtotal, $itemSubtotal);
+
+            $orderItem = $order->items()->create([
+                'product_id' => $product->id,
+                'product_variant_id' => $variant?->id,
+                'product_name' => $product->name,
+                'sku' => $variant?->sku ?? $product->sku,
+                'quantity' => $qty,
+                'unit_price' => $unitPrice,
+                'subtotal' => $itemSubtotal,
+                'tax' => 0,
+                'total' => $itemSubtotal,
+            ]);
+
+            if ($variant !== null) {
+                StockAdjustment::adjustVariant(
+                    $variant, -$qty, 'order_fulfillment',
+                    "Order {$order->order_number} edited", null, $order, allowNegative: false,
+                );
+            } else {
+                // consume() before adjust() so the lazy bin seed reads the
+                // pre-decrement total; allocate after the item exists.
+                $locationStock->consume($product, $qty);
+                StockAdjustment::adjust(
+                    $product, -$qty, 'order_fulfillment',
+                    "Order {$order->order_number} edited", null, $order, allowNegative: false,
+                );
+                $allocator->allocateForOrderItem($product, $qty, $orderItem);
+            }
+        }
+
+        return $subtotal;
+    }
+
+    /**
+     * Human-readable label for an insufficient-stock message.
+     *
+     * @param  array{product: Product, variant: ?ProductVariant}  $line
+     */
+    private function lineLabel(array $line): string
+    {
+        if ($line['variant'] !== null) {
+            $variant = $line['variant'];
+            $descriptor = $variant->title ?? $variant->sku ?? "variant {$variant->id}";
+
+            return "{$line['product']->name} ({$descriptor})";
+        }
+
+        return $line['product']->name;
+    }
+}

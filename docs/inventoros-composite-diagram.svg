@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Inventoros Composite Structure Diagram</title>
+  <desc id="desc">Composite structure of the Inventoros application showing ports, internal service parts, persistence, queues, and integrations.</desc>
+  <style>
+    .title { font: 700 32px Arial, sans-serif; fill: #222; }
+    .subtitle { font: italic 17px Arial, sans-serif; fill: #333; }
+    .container { fill: #fffef0; stroke: #555; stroke-width: 2.5; }
+    .part { fill: #fff; stroke: #555; stroke-width: 2; }
+    .parthead { fill: #f3f3d5; stroke: #555; stroke-width: 1.5; }
+    .port { fill: #f5d36b; stroke: #555; stroke-width: 1.5; }
+    .external { fill: #fff; stroke: #555; stroke-width: 2; }
+    .name { font: 700 18px Arial, sans-serif; fill: #222; }
+    .partname { font: 700 15px Arial, sans-serif; fill: #222; }
+    .text { font: 14px Arial, sans-serif; fill: #222; }
+    .small { font: 13px Arial, sans-serif; fill: #333; }
+    .connector { fill: none; stroke: #555; stroke-width: 2; }
+    .interface { fill: #fff; stroke: #555; stroke-width: 2; }
+    .note { font: italic 14px Arial, sans-serif; fill: #555; }
+  </style>
+  <rect width="1800" height="1100" fill="#fff"/>
+  <text class="title" x="70" y="55">Composite Structure Diagram</text>
+  <text class="subtitle" x="70" y="85">Describes the internal structure and collaborations of the Inventoros inventory management system.</text>
+  <text class="subtitle" x="70" y="112">Ports show the entry points; parts show the application components that collaborate to fulfill each request.</text>
+
+  <rect class="container" x="70" y="160" width="1410" height="760" rx="4"/>
+  <rect class="parthead" x="70" y="160" width="1410" height="58"/>
+  <text class="name" x="775" y="197" text-anchor="middle">InventorosApplication</text>
+
+  <rect class="port" x="58" y="300" width="24" height="24"/><text class="text" x="52" y="290" text-anchor="end">web</text>
+  <rect class="port" x="58" y="420" width="24" height="24"/><text class="text" x="52" y="410" text-anchor="end">api</text>
+  <rect class="port" x="58" y="540" width="24" height="24"/><text class="text" x="52" y="530" text-anchor="end">graphql</text>
+  <rect class="port" x="58" y="660" width="24" height="24"/><text class="text" x="52" y="650" text-anchor="end">mcp</text>
+
+  <rect class="part" x="145" y="270" width="285" height="145" rx="2"/>
+  <text class="partname" x="287" y="300" text-anchor="middle">authAdmin : AuthModule</text><line x1="145" y1="315" x2="430" y2="315" stroke="#555"/>
+  <text class="text" x="165" y="345">• authentication</text><text class="text" x="165" y="370">• authorization / roles</text><text class="text" x="165" y="395">• organization settings</text>
+
+  <rect class="part" x="495" y="270" width="285" height="145" rx="2"/>
+  <text class="partname" x="637" y="300" text-anchor="middle">catalog : CatalogModule</text><line x1="495" y1="315" x2="780" y2="315" stroke="#555"/>
+  <text class="text" x="515" y="345">• ProductService</text><text class="text" x="515" y="370">• variants / categories</text><text class="text" x="515" y="395">• supplier catalog</text>
+
+  <rect class="part" x="845" y="270" width="285" height="145" rx="2"/>
+  <text class="partname" x="987" y="300" text-anchor="middle">sales : SalesModule</text><line x1="845" y1="315" x2="1130" y2="315" stroke="#555"/>
+  <text class="text" x="865" y="345">• OrderService</text><text class="text" x="865" y="370">• purchase orders</text><text class="text" x="865" y="395">• returns / customers</text>
+
+  <rect class="part" x="1195" y="270" width="230" height="145" rx="2"/>
+  <text class="partname" x="1310" y="300" text-anchor="middle">stock : StockModule</text><line x1="1195" y1="315" x2="1425" y2="315" stroke="#555"/>
+  <text class="text" x="1215" y="345">• location stock</text><text class="text" x="1215" y="370">• adjustments</text><text class="text" x="1215" y="395">• batches / serials</text>
+
+  <rect class="part" x="300" y="520" width="285" height="145" rx="2"/>
+  <text class="partname" x="442" y="550" text-anchor="middle">production : WorkOrders</text><line x1="300" y1="565" x2="585" y2="565" stroke="#555"/>
+  <text class="text" x="320" y="595">• assemblies / BOM</text><text class="text" x="320" y="620">• work orders</text><text class="text" x="320" y="645">• component consumption</text>
+
+  <rect class="part" x="650" y="520" width="285" height="145" rx="2"/>
+  <text class="partname" x="792" y="550" text-anchor="middle">persistence : Database</text><line x1="650" y1="565" x2="935" y2="565" stroke="#555"/>
+  <text class="text" x="670" y="595">• Eloquent models</text><text class="text" x="670" y="620">• migrations / transactions</text><text class="text" x="670" y="645">• organization scope</text>
+
+  <rect class="part" x="1000" y="520" width="285" height="145" rx="2"/>
+  <text class="partname" x="1142" y="550" text-anchor="middle">events : EventServices</text><line x1="1000" y1="565" x2="1285" y2="565" stroke="#555"/>
+  <text class="text" x="1020" y="595">• NotificationService</text><text class="text" x="1020" y="620">• observers / hooks</text><text class="text" x="1020" y="645">• activity logs</text>
+
+  <rect class="part" x="475" y="745" width="285" height="125" rx="2"/>
+  <text class="partname" x="617" y="775" text-anchor="middle">queue : AsyncProcessing</text><line x1="475" y1="790" x2="760" y2="790" stroke="#555"/>
+  <text class="text" x="495" y="820">• email jobs</text><text class="text" x="495" y="845">• webhook delivery jobs</text>
+
+  <rect class="part" x="830" y="745" width="285" height="125" rx="2"/>
+  <text class="partname" x="972" y="775" text-anchor="middle">integrations : Webhooks</text><line x1="830" y1="790" x2="1115" y2="790" stroke="#555"/>
+  <text class="text" x="850" y="820">• WebhookService</text><text class="text" x="850" y="845">• signed event payloads</text>
+
+  <rect class="external" x="1540" y="235" width="190" height="100" rx="2"/>
+  <text class="partname" x="1635" y="270" text-anchor="middle">client : Browser/API</text><line x1="1540" y1="285" x2="1730" y2="285" stroke="#555"/>
+  <text class="text" x="1560" y="315">web / REST / GraphQL</text>
+  <rect class="external" x="1540" y="430" width="190" height="100" rx="2"/>
+  <text class="partname" x="1635" y="465" text-anchor="middle">mail : SMTP</text><line x1="1540" y1="480" x2="1730" y2="480" stroke="#555"/>
+  <text class="text" x="1560" y="510">email provider</text>
+  <rect class="external" x="1540" y="625" width="190" height="100" rx="2"/>
+  <text class="partname" x="1635" y="660" text-anchor="middle">receiver : Webhook API</text><line x1="1540" y1="675" x2="1730" y2="675" stroke="#555"/>
+  <text class="text" x="1560" y="705">external subscriber</text>
+
+  <line class="connector" x1="82" y1="312" x2="145" y2="312"/><line class="connector" x1="82" y1="432" x2="495" y2="350"/>
+  <line class="connector" x1="82" y1="552" x2="845" y2="350"/><line class="connector" x1="82" y1="672" x2="845" y2="385"/>
+  <line class="connector" x1="430" y1="342" x2="495" y2="342"/><line class="connector" x1="780" y1="342" x2="845" y2="342"/>
+  <line class="connector" x1="1130" y1="342" x2="1195" y2="342"/>
+  <line class="connector" x1="637" y1="415" x2="442" y2="520"/><line class="connector" x1="987" y1="415" x2="792" y2="520"/>
+  <line class="connector" x1="987" y1="415" x2="1142" y2="520"/><line class="connector" x1="1310" y1="415" x2="1142" y2="520"/>
+  <line class="connector" x1="792" y1="665" x2="617" y2="745"/><line class="connector" x1="1142" y1="665" x2="972" y2="745"/>
+  <line class="connector" x1="760" y1="807" x2="830" y2="807"/>
+  <line class="connector" x1="1425" y1="342" x2="1540" y2="285"/><line class="connector" x1="1285" y1="610" x2="1540" y2="480"/><line class="connector" x1="1115" y1="830" x2="1540" y2="675"/>
+  <text class="small" x="1460" y="305">responses</text><text class="small" x="1380" y="465">email</text><text class="small" x="1320" y="655">HTTP webhook</text>
+
+  <text class="note" x="80" y="980">Ports: web, api, graphql, and mcp are the public entry points. Parts collaborate through services, models, events, and queued jobs.</text>
+  <text class="note" x="80" y="1005">Actual code references: OrderService, ProductService, NotificationService, WebhookService, Eloquent models, observers, and queue jobs.</text>
+</svg>
